@@ -1,0 +1,140 @@
+<div id="tf3d-box" style="position:relative;width:100%;max-width:860px;height:620px;margin:16px auto;background:#060b19;color:#f8fafc;font-family:monospace,sans-serif;border-radius:14px;overflow:hidden;border:1px solid #1e293b;box-sizing:border-box;">
+  <canvas id="tf3d-cv" style="width:100%;height:100%;display:block;cursor:grab;"></canvas>
+
+  <div style="position:absolute;top:12px;left:14px;pointer-events:none;">
+    <span style="display:inline-block;background:rgba(56,189,248,0.2);border:1px solid #38bdf8;color:#38bdf8;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;">3D OOP ARCHITECTURE // ZERO-DEPENDENCY</span>
+    <div style="font-size:16px;font-weight:800;color:#fff;margin-top:4px;">TERAFAB × TOYAMA 物理インフラ3D空間</div>
+    <div style="font-size:11px;color:#94a3b8;">ドラッグで360°回転 / ホイールでズーム / 球体クリックで詳細展開</div>
+  </div>
+
+  <div id="tf3d-flt" style="position:absolute;bottom:12px;left:14px;display:flex;flex-wrap:wrap;gap:5px;z-index:5;"></div>
+
+  <div id="tf3d-ins" style="position:absolute;top:12px;right:12px;width:290px;max-width:46%;background:rgba(15,23,42,0.92);border:1px solid #334155;border-left:4px solid #38bdf8;border-radius:10px;padding:12px;z-index:5;font-size:11px;"></div>
+</div>
+
+<script>
+(function(){
+  var nodes = [
+    {id:"ROOT",l:"ROOT // AbstractDemand",n:"US Terafab (米テキサス)",c:"1,190億ドル / 月産100万枚",p:null,x:0,y:170,z:0,r:22,h:"#f59e0b",decl:"class Terafab extends Bottleneck",m:"dispatchCapexToToyama()",d:"ERCOT送電パンクと水規制突破のため19兆円垂直統合ファブを構築。物理の関所を握る北陸企業へ巨額発注を波及させる震源地。"},
+    {id:"C1",l:"CLASS 01 // 成膜・洗浄",n:"Class_WaferProcess",c:"月産100万枚の歩留まり",p:"ROOT",x:-150,y:40,z:80,r:15,h:"#38bdf8",decl:"class WaferProcess extends Terafab",m:"enforceAtomicPrecision()",d:"1.4nmロジックとHBM積層の歩留まりを支配する前工程クラス。八尾・砺波?高岡の装置群が中核。"},
+    {id:"C2",l:"CLASS 02 // 電源・変圧",n:"Class_PowerGrid",c:"特高受変電・直結グリッド",p:"ROOT",x:-60,y:40,z:-130,r:15,h:"#fbbf24",decl:"class PowerGrid extends Terafab",m:"bypassGridQueue()",d:"系統接続待ち数年という物理の壁を、黒部水力ベース電源・特高自営線・SiC変換で突破する電力クラス。"},
+    {id:"C3",l:"CLASS 03 // 熱力学・液冷",n:"Class_Thermodynamics",c:"1kW超GPU液冷・放熱",p:"ROOT",x:80,y:40,z:130,r:15,h:"#34d399",decl:"class Thermodynamics extends Terafab",m:"dissipateExtremeHeat()",d:"空冷限界を超えたAIチップの熱暴走を止める熱力学クラス。高岡・射水のアルミ押出・FSW接合技術が集結。"},
+    {id:"C4",l:"CLASS 04 // 光電・7℃水循環",n:"Class_CircularLoop",c:"遅延ゼロ＆7℃天然冷熱",p:"ROOT",x:160,y:40,z:-80,r:15,h:"#c084fc",decl:"class CircularLoop extends Terafab",m:"executeCascadeLoop()",d:"光通信半導体による省電力化と、7℃天然冷熱＋排熱カスケード（消雪・養殖・農業）を自己完結させる循環クラス。"},
+    {id:"I1",l:"INSTANCE // 6525",n:"KOKUSAI ELECTRIC",c:"富山市八尾・砺波市",p:"C1",x:-220,y:-110,z:120,r:11,h:"#38bdf8",decl:"new WaferProcess('KOKUSAI')",m:"depositHighKFilm()",d:"バッチ式ALD成膜の世界王者。元インテル18A工場長ラインと直結し、砺波拡張＋米オレゴン200億円拠点で北米需要を捕捉。"},
+    {id:"I2",l:"INSTANCE // 7735",n:"SCREEN SPE ワークス",c:"富山県高岡市",p:"C1",x:-140,y:-110,z:170,r:11,h:"#38bdf8",decl:"new WaferProcess('SCREEN')",m:"cleanSubNanoParticles()",d:"全工程の3割を占めるウエハ洗浄装置の世界首位。清冽な水環境と高岡の精密加工網で微細3Dパターンを保護。"},
+    {id:"I3",l:"INSTANCE // 4021 & 6981",n:"日産化学 ＆ 富山村田",c:"富山市婦中・滑川市",p:"C1",x:-210,y:-110,z:20,r:11,h:"#38bdf8",decl:"new WaferProcess('Materials')",m:"stabilizePowerAndLitho()",d:"日産化学がEUV反射防止膜(ARC)で世界首位、富山村田が大電流GPU基板の電圧を支える超大容量MLCCを供給。"},
+    {id:"I4",l:"INSTANCE // 6504",n:"富士電機パワーセミコン",c:"富山県滑川市",p:"C2",x:-110,y:-110,z:-180,r:11,h:"#fbbf24",decl:"new PowerGrid('FujiElectric')",m:"convertHighVoltageSiC()",d:"受変電設備とパワー半導体の両輪。滑川の後工程拠点からDCの電力変換ロス(10?15%)を削るSiCモジュールを供給。"},
+    {id:"I5",l:"INSTANCE // 1930 & 9503",n:"北陸電工 ＆ 黒部水力網",c:"富山市・黒部川水系",p:"C2",x:-10,y:-110,z:-200,r:11,h:"#fbbf24",decl:"new PowerGrid('HokurikuGrid')",m:"connectHydroDirectPPA()",d:"黒四ダム水力協定と北陸電気工事の特高受変電施工により系統待ちを回避。北陸電工は過去最高益を更新。"},
+    {id:"I6",l:"INSTANCE // 5932",n:"三協立山 ＆ 富山アルミ網",c:"高岡市・射水市",p:"C3",x:45,y:-110,z:200,r:11,h:"#34d399",decl:"new Thermodynamics('SankyoAl')",m:"fabricateColdPlate()",d:"高伝熱アルミと摩擦撹拌接合(FSW)で液冷コールドプレートや銅アルミ異材バスバーを製造。単元7万円台の割安実物株。"},
+    {id:"I7",l:"INSTANCE // 6474",n:"不二越 ＆ スギノマシン",c:"富山市・滑川市",p:"C3",x:145,y:-110,z:170,r:11,h:"#34d399",decl:"new Thermodynamics('Robotics')",m:"automateCleanroomCell()",d:"不二越のクリーン搬送ロボとスギノマシンの超高圧水精密洗浄機が、24時間無人稼働ファブの歩留まりを支える。"},
+    {id:"I8",l:"INSTANCE // 5016",n:"TPSCo ＆ JX金属",c:"魚津市・砺波市",p:"C4",x:220,y:-110,z:-35,r:11,h:"#c084fc",decl:"new CircularLoop('Photonics')",m:"transmitOpticalSignal()",d:"魚津・砺波6,000億円投資でIOWN光通信半導体を量産し東京?富山遅延を1ms台へ短縮。JX金属もInP基板10倍増産。"},
+    {id:"I9",l:"INSTANCE // NYUZEN",n:"入善7℃冷熱 ＆ 水利共同体",c:"深層水・土地改良区・土木",p:"C4",x:165,y:-110,z:-155,r:11,h:"#c084fc",decl:"new CircularLoop('Nyuzen7C')",m:"cascadeThermalToAgri()",d:"海洋深層水と扇状地伏流水の7℃チラーレス冷却後、温水を消雪・養殖・農業へ還元。土地改良区と地元管工事網が売逃げSPCを排除。"}
+  ];
+
+  var box=document.getElementById("tf3d-box"), cv=document.getElementById("tf3d-cv"), ctx=cv.getContext("2d");
+  var ins=document.getElementById("tf3d-ins"), fp=document.getElementById("tf3d-flt");
+  var map={}, pkts=[], rotY=0.4, rotX=0.22, zoom=1.0, auto=true, drag=false, lx=0, ly=0, flt="ALL", sel="I1";
+  nodes.forEach(function(n){ map[n.id]=n; });
+  nodes.forEach(function(n){ if(n.p) pkts.push({a:map[n.p],b:n,t:Math.random(),v:0.005+Math.random()*0.005,h:n.h}); });
+
+  function resize(){ cv.width=box.clientWidth; cv.height=box.clientHeight; }
+  resize(); window.addEventListener("resize",resize);
+
+  function show(n){
+    sel=n.id; ins.style.borderLeftColor=n.h;
+    ins.innerHTML='<div style="color:'+n.h+';font-weight:700;font-size:10px;margin-bottom:3px;">'+n.l+'</div>'+
+      '<div style="color:#fff;font-weight:800;font-size:14px;border-bottom:1px solid #1e293b;padding-bottom:5px;margin-bottom:7px;">'+n.n+'</div>'+
+      '<div style="background:#090d16;border:1px solid #1e293b;border-radius:6px;padding:7px;color:#e2e8f0;margin-bottom:7px;line-height:1.45;">'+
+      '<span style="color:#c084fc;">'+n.decl+'</span> {<br>&nbsp;&nbsp;loc: <span style="color:#34d399;">"'+n.c+'"</span>,<br>&nbsp;&nbsp;exec: <span style="color:#fbbf24;">'+n.m+'</span><br>}</div>'+
+      '<div style="background:rgba(30,41,59,0.75);padding:8px;border-radius:6px;color:#cbd5e1;line-height:1.45;">'+n.d+'</div>';
+  }
+
+  var fls=[["ALL","ALL(全階層)"],["C1","01:成膜洗浄"],["C2","02:電源変圧"],["C3","03:熱力学液冷"],["C4","04:光電・7℃水"]];
+  function renderBtns(){
+    fp.innerHTML="";
+    fls.forEach(function(f){
+      var b=document.createElement("button");
+      var act=(flt===f[0]);
+      b.textContent=f[1];
+      b.style.cssText="background:"+(act?"#0284c7":"rgba(15,23,42,0.88)")+";border:1px solid "+(act?"#38bdf8":"#334155")+";color:#fff;font-size:11px;padding:5px 10px;border-radius:6px;cursor:pointer;font-weight:"+(act?"700":"400")+";";
+      b.onclick=function(){ flt=f[0]; renderBtns(); };
+      fp.appendChild(b);
+    });
+  }
+  show(map[sel]); renderBtns();
+
+  function proj(x,y,z){
+    var cy=Math.cos(rotY), sy=Math.sin(rotY), cx=Math.cos(rotX), sx=Math.sin(rotX);
+    var x1=x*cy - z*sy, z1=x*sy + z*cy;
+    var y2=y*cx - z1*sx, z2=y*sx + z1*cx;
+    var fov=520*zoom, sc=fov/(fov+z2+420);
+    return {x:cv.width*0.42 + x1*sc, y:cv.height*0.52 - y2*sc, z:z2, s:sc};
+  }
+
+  cv.addEventListener("mousedown",function(e){ drag=true; auto=false; lx=e.clientX; ly=e.clientY; });
+  window.addEventListener("mouseup",function(){ drag=false; });
+  window.addEventListener("mousemove",function(e){
+    if(!drag) return;
+    rotY += (e.clientX-lx)*0.008; rotX = Math.max(-0.8,Math.min(0.8, rotX+(e.clientY-ly)*0.008));
+    lx=e.clientX; ly=e.clientY;
+  });
+  cv.addEventListener("wheel",function(e){ e.preventDefault(); zoom=Math.max(0.6,Math.min(1.8, zoom - e.deltaY*0.001)); },{passive:false});
+  cv.addEventListener("click",function(e){
+    var rect=cv.getBoundingClientRect(), mx=e.clientX-rect.left, my=e.clientY-rect.top;
+    for(var i=nodes.length-1;i>=0;i--){
+      var n=nodes[i], p=n._p;
+      if(p && Math.hypot(mx-p.x, my-p.y) < n.r*p.s+10){ show(n); break; }
+    }
+  });
+
+  function drawRing(yVal, rad, col){
+    ctx.beginPath();
+    for(var a=0;a<=64;a++){
+      var th=(a/64)*Math.PI*2, p=proj(Math.cos(th)*rad, yVal, Math.sin(th)*rad);
+      if(a===0) ctx.moveTo(p.x,p.y); else ctx.lineTo(p.x,p.y);
+    }
+    ctx.strokeStyle=col; ctx.globalAlpha=0.2; ctx.lineWidth=1.2; ctx.stroke(); ctx.globalAlpha=1;
+  }
+
+  function tick(){
+    if(auto) rotY += 0.004;
+    ctx.clearRect(0,0,cv.width,cv.height);
+    drawRing(170,60,"#f59e0b"); drawRing(40,185,"#38bdf8"); drawRing(-110,255,"#34d399");
+
+    nodes.forEach(function(n){ n._p=proj(n.x,n.y,n.z); n._vis=(flt==="ALL"||n.id==="ROOT"||n.id===flt||n.p===flt); });
+
+    nodes.forEach(function(n){
+      if(!n.p) return;
+      var a=map[n.p]._p, b=n._p;
+      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+      ctx.strokeStyle=n.h; ctx.globalAlpha=n._vis?0.38:0.07; ctx.lineWidth=1.5; ctx.stroke();
+    });
+
+    pkts.forEach(function(pk){
+      pk.t+=pk.v; if(pk.t>1) pk.t=0;
+      if(!pk.b._vis) return;
+      var p=proj(pk.a.x+(pk.b.x-pk.a.x)*pk.t, pk.a.y+(pk.b.y-pk.a.y)*pk.t, pk.a.z+(pk.b.z-pk.a.z)*pk.t);
+      ctx.beginPath(); ctx.arc(p.x,p.y,3.2*p.s,0,Math.PI*2);
+      ctx.fillStyle="#ffffff"; ctx.globalAlpha=0.95; ctx.fill();
+    });
+
+    var sorted=nodes.slice().sort(function(a,b){ return b._p.z - a._p.z; });
+    sorted.forEach(function(n){
+      var p=n._p, rad=Math.max(4, n.r*p.s);
+      ctx.globalAlpha=n._vis?1.0:0.14;
+      var g=ctx.createRadialGradient(p.x-rad*0.3,p.y-rad*0.3,rad*0.1,p.x,p.y,rad*1.4);
+      g.addColorStop(0,"#ffffff"); g.addColorStop(0.35,n.h); g.addColorStop(1,"#060b19");
+      ctx.beginPath(); ctx.arc(p.x,p.y,rad,0,Math.PI*2); ctx.fillStyle=g; ctx.fill();
+      if(n.id===sel){ ctx.strokeStyle="#ffffff"; ctx.lineWidth=2; ctx.stroke(); }
+
+      ctx.font="bold "+Math.round(11*p.s+2)+"px sans-serif";
+      ctx.fillStyle="#ffffff"; ctx.textAlign="center";
+      ctx.fillText(n.n, p.x, p.y - rad - 6);
+    });
+    ctx.globalAlpha=1;
+    requestAnimationFrame(tick);
+  }
+  tick();
+})();
+</script>
+<!-- END -->
