@@ -3,37 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>TERAFAB x TOYAMA 3D Map Ver.3.1</title>
+<title>TERAFAB x TOYAMA 3D Map Ver.3.2</title>
 <style>
-body{margin:0;padding:0;background:#060b19;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",sans-serif}
+body{margin:0;padding:0;background:#060b19;color:#f8fafc;font-family:sans-serif}
 #app{width:100%;max-width:900px;margin:0 auto;background:#060b19;border:1px solid #1e293b;border-radius:12px;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column}
-#cw{position:relative;width:100%;height:430px;background:#060b19;flex-shrink:0}
+#cw{position:relative;width:100%;height:420px;background:#060b19;flex-shrink:0}
 #cv{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-.hud{position:absolute;top:12px;left:14px;right:14px;z-index:5;pointer-events:none}
-.bdg{display:inline-block;background:#0c2d48;border:1px solid #38bdf8;color:#38bdf8;font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;margin-bottom:4px}
-.ttl{font-size:16px;font-weight:800;color:#fff;text-shadow:0 2px 6px #000}
-.sub{font-size:11px;color:#94a3b8;margin-top:2px}
-.flt{position:absolute;bottom:10px;left:12px;right:12px;z-index:6;display:flex;flex-wrap:wrap;gap:5px}
-.btn{background:#0f172a;border:1px solid #334155;color:#cbd5e1;font-size:11px;padding:6px 10px;border-radius:6px;cursor:pointer}
+.hud{position:absolute;top:10px;left:12px;right:12px;z-index:5;pointer-events:none}
+.bdg{display:inline-block;background:#0c2d48;border:1px solid #38bdf8;color:#38bdf8;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;margin-bottom:3px}
+.ttl{font-size:15px;font-weight:800;color:#fff;text-shadow:0 2px 6px #000}
+.sub{font-size:10px;color:#94a3b8;margin-top:2px}
+.flt{position:absolute;bottom:8px;left:10px;right:10px;z-index:6;display:flex;flex-wrap:wrap;gap:4px}
+.btn{background:#0f172a;border:1px solid #334155;color:#cbd5e1;font-size:11px;padding:5px 9px;border-radius:6px;cursor:pointer}
 .act{background:#0284c7;border-color:#38bdf8;color:#fff;font-weight:700}
 .ins{width:100%;background:#0f172a;border-top:3px solid #38bdf8;padding:14px 16px;box-sizing:border-box;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:10px}
-.box{background:#090d16;border:1px solid #1e293b;border-radius:6px;padding:8px 10px}
-.lbl{font-size:11px;color:#94a3b8;margin-bottom:2px}
-.val{font-size:13px;font-weight:700;color:#f8fafc}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:10px}
+.box{background:#090d16;border:1px solid #1e293b;border-radius:6px;padding:7px 10px}
+.lbl{font-size:10px;color:#94a3b8;margin-bottom:2px}
+.val{font-size:12px;font-weight:700;color:#f8fafc}
 </style>
 </head>
 <body>
 <div id="app">
-  <div id="cw">
-    <canvas id="cv"></canvas>
-    <div class="hud">
-      <div class="bdg">TERAFAB × TOYAMA // 立体構造マップ</div>
-      <div class="ttl">水と電力とシリコンの交差点 ── 3D相関図</div>
-      <div class="sub">スワイプで回転 / ピンチまたは［＋/－］で最大3.5倍ズーム / 球体タップで詳細</div>
-    </div>
-    <div class="flt" id="flt"></div>
-  </div>
+  <div id="cw"><canvas id="cv"></canvas><div class="hud"><div class="bdg">TERAFAB × TOYAMA // 立体構造マップ</div><div class="ttl">水と電力とシリコンの交差点 ── 3D相関図</div><div class="sub">スワイプで回転 / ピンチ・［＋/－］で最大3.5倍拡大 / 球体タップで詳細</div></div><div class="flt" id="flt"></div></div>
   <div class="ins" id="ins"></div>
 </div>
 <script>
@@ -46,10 +38,10 @@ var ns=[
 {id:"C2",l:"第2の関所 // エネルギー供給",n:"電源・特高変圧レイヤー",c:"黒部川水系・富山市・滑川市",p:"ROOT",x:-70,y:35,z:-140,r:15,h:"#fbbf24",role:"水力ベースロード直結＆電力変換ロス削減",rel:"系統接続待ちの壁を突破",d:"都市部で数年待ちとなる送電網ボトルネックに対し、黒部水力電源・特高自営線施工・SiCパワー半導体で解を示す電力階層。"},
 {id:"C3",l:"第3の関所 // 放熱・メカトロ",n:"熱力学・液冷・自動化レイヤー",c:"高岡市・射水市・富山市",p:"ROOT",x:85,y:35,z:140,r:15,h:"#34d399",role:"1kW超AIチップの液冷放熱＆無人搬送",rel:"熱暴走の物理限界を突破",d:"空冷限界を超えた次世代GPUの熱を奪う液冷アルミ部材と、24時間無人稼働を実現する精密ロボティクス階層。"},
 {id:"C4",l:"第4の関所 // 光通信・水循環",n:"光電融合・7℃天然冷熱レイヤー",c:"魚津市・砺波市・入善町",p:"ROOT",x:165,y:35,z:-85,r:15,h:"#c084fc",role:"遅延1ms光通信＆チラーレス水循環ループ",rel:"通信電力と水消費を極小化",d:"光通信半導体による省電力化と、通年7℃の天然冷熱＋地域排熱還元（消雪・養殖・農業）を自己完結させる循環階層。"},
-{id:"I1",l:"企業ノード // 東証プライム 6525",n:"KOKUSAI ELECTRIC",c:"富山市八尾・砺波市",p:"C1",x:-255,y:-110,z:130,r:12,h:"#38bdf8",role:"バッチ式ALD成膜装置 世界首位級",rel:"成膜・洗浄レイヤーの中核",d:"元インテル18A工場長ラインとも直結。砺波事業所の拡張に加え、米オレゴン州に約200億円の新デモ拠点を設け北米先端ファブ需要を捕捉。"},
+{id:"I1",l:"企業ノード // 東証プライム 6525",n:"KOKUSAI ELECTRIC",c:"富山市八尾・砺波市",p:"C1",x:-255,y:-110,z:130,r:12,h:"#38bdf8",role:"バッチ式ALD（原子層堆積）成膜装置 世界首位級",rel:"成膜・洗浄レイヤーの中核",d:"元インテル18A工場長ラインとも直結。砺波事業所の拡張に加え、米オレゴン州に約200億円の新デモ拠点を設け北米先端ファブ需要を捕捉。"},
 {id:"I2",l:"企業ノード // 東証プライム 7735",n:"SCREEN SPE ワークス",c:"富山県高岡市",p:"C1",x:-155,y:-110,z:220,r:12,h:"#38bdf8",role:"半導体ウエハ洗浄装置 世界シェア首位",rel:"成膜・洗浄レイヤーの中核",d:"半導体製造工程の約3割を占める洗浄プロセスの絶対王者。立山連峰由来の清冽な水環境と高岡の精密加工網で微細3Dパターンを守り抜く。"},
 {id:"I3",l:"企業ノード // 4021 ＆ 6981",n:"日産化学 ＆ 富山村田製作所",c:"富山市婦中町・滑川市",p:"C1",x:-245,y:-110,z:-15,r:12,h:"#38bdf8",role:"EUV露光用反射防止膜 ＆ 大電流対応MLCC",rel:"先端露光・基板電源の要衝",d:"日産化学（富山工場）がEUV反射防止膜で世界首位を握り、富山村田製作所が1,000W級AIチップの電圧変動を抑える超大容量コンデンサを供給。"},
-{id:"I4",l:"企業ノード // 東証プライム 6504",n:"富士電機パワーセミコン",c:"富山県滑川市",p:"C2",x:-145,y:-110,z:-225,r:12,h:"#fbbf24",role:"SiCパワー半導体モジュール ＆ 受変電設備",rel:"電源・特高変圧レイヤーの中核",d:"受変電機器とパワー半導体の両輪を保有。滑川拠点の高密度パッケージ技術により、データセンター内の電力変換ロスを劇的に削減。"},
+{id:"I4",l:"企業ノード // 東証プライム 6504",n:"富士電機パワーセミコン",c:"富山県滑川市",p:"C2",x:-145,y:-110,z:-225,r:12,h:"#fbbf24",role:"SiCパワー半導体モジュール ＆ 受変電設備",rel:"電源・特高変圧レイヤーの中核",d:"受変電機器とパワー半導体の両輪を保有。滑川拠点の高密度パッケージ技術により、データセンター内の電力変換ロス（10〜15%）を劇的に削減。"},
 {id:"I5",l:"企業ノード // 1930・9505・9503",n:"北陸電気工事 ＆ 黒部水力網",c:"富山市・黒部川水系",p:"C2",x:-20,y:-110,z:-260,r:12,h:"#fbbf24",role:"黒四ダム等の水力電源 ＆ 特高自営線施工",rel:"電源・特高変圧レイヤーの中核",d:"富山県と関電の水力DC供給協定に加え、北陸電気工事の特高受変電・自営線施工力により系統接続待ちを回避。北陸電工は過去最高益を更新。"},
 {id:"I6",l:"企業ノード // 東証プライム 5932",n:"三協立山 ＆ 富山アルミ加工網",c:"高岡市・射水市",p:"C3",x:35,y:-110,z:255,r:12,h:"#34d399",role:"液冷コールドプレート ＆ 銅アルミ異材バスバー",rel:"熱力学・液冷レイヤーの中核",d:"高伝熱アルミ押出技術と摩擦撹拌接合（FSW）により、Direct-to-Chip液冷部材や大電流バスバーを供給する北陸アルミ産業の急所。"},
 {id:"I7",l:"企業ノード // 6474 ＆ 非上場中核",n:"不二越 ＆ スギノマシン",c:"富山市・滑川市",p:"C3",x:175,y:-110,z:205,r:12,h:"#34d399",role:"クリーン搬送ロボット ＆ 超高圧水精密洗浄",rel:"熱力学・自動化レイヤーの中核",d:"不二越の精密軸受・クリーンルーム搬送ロボと、スギノマシンの超高圧水バリ取り洗浄技術が、巨大無人工場の24時間安定稼働を支える。"},
@@ -61,30 +53,15 @@ var mp={},pk=[],rY=0.45,rX=0.24,zm=1.15,au=true,dg=false,lx=0,ly=0,pd=0,mv=false
 for(var i=0;i<ns.length;i++)mp[ns[i].id]=ns[i];
 for(var j=0;j<ns.length;j++)if(ns[j].p)pk.push({a:mp[ns[j].p],b:ns[j],t:Math.random(),v:0.006});
 function rsz(){cv.width=cw.clientWidth;cv.height=cw.clientHeight;}rsz();window.addEventListener("resize",rsz);
-function show(n){
-  sl=n.id;ins.style.borderTopColor=n.h;
-  ins.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">'+
-    '<div><div style="color:'+n.h+';font-weight:700;font-size:11px;">'+n.l+'</div><div style="color:#fff;font-weight:800;font-size:17px;margin-top:2px;">'+n.n+'</div></div>'+
-    '<span style="background:#1e293b;border:1px solid '+n.h+';color:#f8fafc;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;">'+n.rel+'</span></div>'+
-    '<div class="grid"><div class="box"><div class="lbl">物理拠点・エリア</div><div class="val" style="color:#34d399;">'+n.c+'</div></div>'+
-    '<div class="box"><div class="lbl">握っている物理の関所（中核機能）</div><div class="val" style="color:#fbbf24;">'+n.role+'</div></div></div>'+
-    '<div style="background:#1e293b;padding:10px 12px;border-radius:6px;color:#e2e8f0;line-height:1.6;">'+n.d+'</div>';
-}
+function show(n){sl=n.id;ins.style.borderTopColor=n.h;ins.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;"><div><div style="color:'+n.h+';font-weight:700;font-size:11px;">'+n.l+'</div><div style="color:#fff;font-weight:800;font-size:17px;margin-top:2px;">'+n.n+'</div></div><span style="background:#1e293b;border:1px solid '+n.h+';color:#f8fafc;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;">'+n.rel+'</span></div><div class="grid"><div class="box"><div class="lbl">物理拠点・エリア</div><div class="val" style="color:#34d399;">'+n.c+'</div></div><div class="box"><div class="lbl">握っている物理の関所（中核機能）</div><div class="val" style="color:#fbbf24;">'+n.role+'</div></div></div><div style="background:#1e293b;padding:10px 12px;border-radius:6px;color:#e2e8f0;line-height:1.6;">'+n.d+'</div>';}
 var fls=[["ALL","全体"],["C1","①成膜"],["C2","②電源"],["C3","③液冷"],["C4","④光・水"]];
-function rBtn(){
-  fp.innerHTML="";
-  for(var i=0;i<fls.length;i++){(function(f){var b=document.createElement("button");b.className=fl===f[0]?"btn act":"btn";b.textContent=f[1];b.onclick=function(){fl=f[0];rBtn();};fp.appendChild(b);})(fls[i]);}
-  var ab=document.createElement("button");ab.className=au?"btn act":"btn";ab.textContent=au?"回転:ON":"回転:OFF";ab.onclick=function(){au=!au;rBtn();};fp.appendChild(ab);
-  var z1=document.createElement("button");z1.className="btn";z1.textContent="＋拡大";z1.onclick=function(){zm=Math.min(3.5,zm+0.35);};fp.appendChild(z1);
-  var z2=document.createElement("button");z2.className="btn";z2.textContent="－縮小";z2.onclick=function(){zm=Math.max(0.55,zm-0.35);};fp.appendChild(z2);
-  var zr=document.createElement("button");zr.className="btn";zr.textContent="標準";zr.onclick=function(){zm=1.15;};fp.appendChild(zr);
-}
+function rBtn(){fp.innerHTML="";for(var i=0;i<fls.length;i++){(function(f){var b=document.createElement("button");b.className=fl===f[0]?"btn act":"btn";b.textContent=f[1];b.onclick=function(){fl=f[0];rBtn();};fp.appendChild(b);})(fls[i]);}var ab=document.createElement("button");ab.className=au?"btn act":"btn";ab.textContent=au?"回転:ON":"回転:OFF";ab.onclick=function(){au=!au;rBtn();};fp.appendChild(ab);var z1=document.createElement("button");z1.className="btn";z1.textContent="＋拡大";z1.onclick=function(){zm=Math.min(3.5,zm+0.35);};fp.appendChild(z1);var z2=document.createElement("button");z2.className="btn";z2.textContent="－縮小";z2.onclick=function(){zm=Math.max(0.55,zm-0.35);};fp.appendChild(z2);var zr=document.createElement("button");zr.className="btn";zr.textContent="標準";zr.onclick=function(){zm=1.15;};fp.appendChild(zr);}
 show(mp[sl]);rBtn();
 function prj(x,y,z){var cy=Math.cos(rY),sy=Math.sin(rY),cx=Math.cos(rX),sx=Math.sin(rX),x1=mul(x,cy)-mul(z,sy),z1=mul(x,sy)+mul(z,cy),y2=mul(y,cx)-mul(z1,sx),z2=mul(y,sx)+mul(z1,cx),bs=cv.width<520?0.85:0.95,fv=mul(mul(540,zm),bs),sc=fv/(fv+z2+440);return{x:mul(cv.width,0.5)+mul(x1,sc),y:mul(cv.height,0.53)-mul(y2,sc),z:z2,s:sc};}
 function hit(cx,cy){var rc=cv.getBoundingClientRect(),mx=cx-rc.left,my=cy-rc.top,st=ns.slice().sort(function(a,b){return a.pz-b.pz;});for(var i=0;i<st.length;i++){var n=st[i];if(Math.hypot(mx-n.px,my-n.py)<mul(n.r,n.ps)+20){show(n);break;}}}
 cv.addEventListener("mousedown",function(e){dg=true;mv=false;au=false;rBtn();lx=e.clientX;ly=e.clientY;});
 window.addEventListener("mouseup",function(e){if(dg&&!mv)hit(e.clientX,e.clientY);dg=false;});
-cv.addEventListener("mousemove",function(e){if(!dg)return;if(Math.abs(e.clientX-lx)+Math.abs(e.clientY-ly)>3)mv=true;rY+=mul(e.clientX-lx,0.008);rX=Math.max(-0.85,Math.min(0.85,rX+mul(e.clientY-ly,0.008)));lx=e.clientX;ly=e.clientY;});
+window.addEventListener("mousemove",function(e){if(!dg)return;if(Math.abs(e.clientX-lx)+Math.abs(e.clientY-ly)>3)mv=true;rY+=mul(e.clientX-lx,0.008);rX=Math.max(-0.85,Math.min(0.85,rX+mul(e.clientY-ly,0.008)));lx=e.clientX;ly=e.clientY;});
 cv.addEventListener("wheel",function(e){e.preventDefault();zm=Math.max(0.55,Math.min(3.5,zm-mul(e.deltaY,0.0015)));},{passive:false});
 cv.addEventListener("touchstart",function(e){au=false;rBtn();if(e.touches.length===1){dg=true;mv=false;lx=e.touches[0].clientX;ly=e.touches[0].clientY;}else if(e.touches.length>=2){dg=false;pd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}},{passive:false});
 cv.addEventListener("touchmove",function(e){e.preventDefault();if(e.touches.length===1&&dg){var tx=e.touches[0].clientX,ty=e.touches[0].clientY;if(Math.abs(tx-lx)+Math.abs(ty-ly)>4)mv=true;rY+=mul(tx-lx,0.01);rX=Math.max(-0.85,Math.min(0.85,rX+mul(ty-ly,0.01)));lx=tx;ly=ty;}else if(e.touches.length>=2){var nd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pd>0)zm=Math.max(0.55,Math.min(3.5,mul(zm,nd/pd)));pd=nd;}},{passive:false});
