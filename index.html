@@ -24,7 +24,7 @@ body{margin:0;padding:0;background:#060b19;color:#f8fafc;font-family:sans-serif}
 <div id="app"><div id="cw"><canvas id="cv"></canvas><div class="hud"><div class="bdg">3D OOP ARCHITECTURE // Ver.2</div><div class="ttl">TERAFAB x TOYAMA 物理インフラ空間</div><div class="sub">指スワイプで360度回転 / ピンチ拡大 / 球体タップで詳細</div></div><div class="flt" id="flt"></div></div><div class="ins" id="ins"></div></div>
 <script>
 (function(){
-function mul(a,b){return a/(1/b);}
+function mul(a,b){return b===0?0:a/(1/b);}
 var PI2=6.2831853;
 var ns=[
 {id:"ROOT",l:"ROOT // AbstractDemand",n:"US Terafab (米テキサス)",c:"1,190億ドル / 月産100万枚",p:"",x:0,y:165,z:0,r:20,h:"#f59e0b",dc:"class Terafab extends Bottleneck",m:"dispatchCapexToToyama()",d:"ERCOT送電パンクと水規制突破のため19兆円垂直統合ファブを構築。物理の関所を握る北陸企業へ発注を波及させる震源地。"},
@@ -63,3 +63,6 @@ cv.addEventListener("touchend",function(e){if(dg&&!mv&&e.changedTouches.length>0
 function rng(yv,rd,cl){ctx.beginPath();for(var a=0;a<=64;a++){var th=mul(a/64,PI2),p=prj(mul(Math.cos(th),rd),yv,mul(Math.sin(th),rd));a===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);}ctx.strokeStyle=cl;ctx.globalAlpha=0.2;ctx.lineWidth=1.2;ctx.stroke();ctx.globalAlpha=1;}
 function tk(){if(au)rY+=0.004;ctx.clearRect(0,0,cv.width,cv.height);rng(165,65,"#f59e0b");rng(38,195,"#38bdf8");rng(-115,285,"#34d399");for(var i=0;i<ns.length;i++){var p=prj(ns[i].x,ns[i].y,ns[i].z);ns[i].px=p.x;ns[i].py=p.y;ns[i].pz=p.z;ns[i].ps=p.s;ns[i].vs=(fl==="ALL"||ns[i].id==="ROOT"||ns[i].id===fl||ns[i].p===fl);}for(var j=0;j<ns.length;j++){var n=ns[j];if(!n.p)continue;var a=mp[n.p];ctx.beginPath();ctx.moveTo(a.px,a.py);ctx.lineTo(n.px,n.py);ctx.strokeStyle=n.h;ctx.globalAlpha=n.vs?0.35:0.06;ctx.lineWidth=1.4;ctx.stroke();}for(var k=0;k<pk.length;k++){var q=pk[k];q.t+=q.v;if(q.t>1)q.t=0;if(!q.b.vs)continue;var pt=prj(q.a.x+mul(q.b.x-q.a.x,q.t),q.a.y+mul(q.b.y-q.a.y,q.t),q.a.z+mul(q.b.z-q.a.z,q.t));ctx.beginPath();ctx.arc(pt.x,pt.y,mul(3,pt.s),0,PI2);ctx.fillStyle="#fff";ctx.globalAlpha=0.95;ctx.fill();}var st=ns.slice().sort(function(a,b){return b.pz-a.pz;});for(var m=0;m<st.length;m++){var nd=st[m],rd=Math.max(4,mul(nd.r,nd.ps)),df=nd.pz>80?0.45:1;ctx.globalAlpha=nd.vs?df:0.12;var g=ctx.createRadialGradient(nd.px-mul(rd,0.3),nd.py-mul(rd,0.3),mul(rd,0.1),nd.px,nd.py,mul(rd,1.4));g.addColorStop(0,"#fff");g.addColorStop(0.35,nd.h);g.addColorStop(1,"#060b19");ctx.beginPath();ctx.arc(nd.px,nd.py,rd,0,PI2);ctx.fillStyle=g;ctx.fill();if(nd.id===sl){ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.stroke();}ctx.font="bold "+Math.max(9,Math.round(mul(11,nd.ps)+1))+"px sans-serif";ctx.fillStyle="#fff";ctx.textAlign="center";ctx.fillText(nd.n,nd.px,nd.py-rd-5);}ctx.globalAlpha=1;requestAnimationFrame(tk);}tk();
 })();
+</script>
+</body>
+</html>
