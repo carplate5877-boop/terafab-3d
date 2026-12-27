@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>TERAFAB x TOYAMA 3D Map Ver.3.2</title>
+<title>TERAFAB x TOYAMA 3D Map Ver.3.3</title>
 <style>
 body{margin:0;padding:0;background:#060b19;color:#f8fafc;font-family:sans-serif}
 #app{width:100%;max-width:900px;margin:0 auto;background:#060b19;border:1px solid #1e293b;border-radius:12px;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column}
@@ -11,7 +11,7 @@ body{margin:0;padding:0;background:#060b19;color:#f8fafc;font-family:sans-serif}
 #cv{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .hud{position:absolute;top:10px;left:12px;right:12px;z-index:5;pointer-events:none}
 .bdg{display:inline-block;background:#0c2d48;border:1px solid #38bdf8;color:#38bdf8;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;margin-bottom:3px}
-.ttl{font-size:15px;font-weight:800;color:#fff;text-shadow:0 2px 6px #000}
+.ttl{font-size:15px;font-weight:800;color:#fff}
 .sub{font-size:10px;color:#94a3b8;margin-top:2px}
 .flt{position:absolute;bottom:8px;left:10px;right:10px;z-index:6;display:flex;flex-wrap:wrap;gap:4px}
 .btn{background:#0f172a;border:1px solid #334155;color:#cbd5e1;font-size:11px;padding:5px 9px;border-radius:6px;cursor:pointer}
@@ -25,7 +25,7 @@ body{margin:0;padding:0;background:#060b19;color:#f8fafc;font-family:sans-serif}
 </head>
 <body>
 <div id="app">
-  <div id="cw"><canvas id="cv"></canvas><div class="hud"><div class="bdg">TERAFAB × TOYAMA // 立体構造マップ</div><div class="ttl">水と電力とシリコンの交差点 ── 3D相関図</div><div class="sub">スワイプで回転 / ピンチ・［＋/－］で最大3.5倍拡大 / 球体タップで詳細</div></div><div class="flt" id="flt"></div></div>
+  <div id="cw"><canvas id="cv"></canvas><div class="hud"><div class="bdg">TERAFAB x TOYAMA // 立体構造マップ Ver.3.3</div><div class="ttl">水と電力とシリコンの交差点 ── 3D相関図</div><div class="sub">スワイプで回転 / ピンチ・［＋/－］で最大3.5倍拡大 / 球体タップで詳細</div></div><div class="flt" id="flt"></div></div>
   <div class="ins" id="ins"></div>
 </div>
 <script>
@@ -33,27 +33,27 @@ body{margin:0;padding:0;background:#060b19;color:#f8fafc;font-family:sans-serif}
 function mul(a,b){return b===0?0:a/(1/b);}
 var PI2=6.2831853;
 var ns=[
-{id:"ROOT",l:"震源地（グローバル需要の起点）",n:"US Terafab（米テキサス計画）",c:"米テキサス州グライムズ郡",p:"",x:0,y:155,z:0,r:22,h:"#f59e0b",role:"総投資1,190億ドル / 月産100万枚構想",rel:"最上位プロジェクト",d:"送電網パンクと水規制を突破するため約19兆円規模の垂直統合ファブを構築。装置・部材・水処理・電源の『物理の関所』を握る北陸・富山企業へ巨額需要を波及させる起点。"},
-{id:"C1",l:"第1の関所 // 前工程・微細化",n:"成膜・超純水洗浄レイヤー",c:"富山市八尾・砺波〜高岡",p:"ROOT",x:-155,y:35,z:90,r:15,h:"#38bdf8",role:"1.4nm微細化・3Dメモリ積層の歩留まり制御",rel:"テラファブ前工程に直結",d:"月産100万枚（ロジック30万・メモリ70万）の歩留まりを決定づける中核階層。成膜・洗浄・露光材料の富山クラスターが支える。"},
-{id:"C2",l:"第2の関所 // エネルギー供給",n:"電源・特高変圧レイヤー",c:"黒部川水系・富山市・滑川市",p:"ROOT",x:-70,y:35,z:-140,r:15,h:"#fbbf24",role:"水力ベースロード直結＆電力変換ロス削減",rel:"系統接続待ちの壁を突破",d:"都市部で数年待ちとなる送電網ボトルネックに対し、黒部水力電源・特高自営線施工・SiCパワー半導体で解を示す電力階層。"},
-{id:"C3",l:"第3の関所 // 放熱・メカトロ",n:"熱力学・液冷・自動化レイヤー",c:"高岡市・射水市・富山市",p:"ROOT",x:85,y:35,z:140,r:15,h:"#34d399",role:"1kW超AIチップの液冷放熱＆無人搬送",rel:"熱暴走の物理限界を突破",d:"空冷限界を超えた次世代GPUの熱を奪う液冷アルミ部材と、24時間無人稼働を実現する精密ロボティクス階層。"},
-{id:"C4",l:"第4の関所 // 光通信・水循環",n:"光電融合・7℃天然冷熱レイヤー",c:"魚津市・砺波市・入善町",p:"ROOT",x:165,y:35,z:-85,r:15,h:"#c084fc",role:"遅延1ms光通信＆チラーレス水循環ループ",rel:"通信電力と水消費を極小化",d:"光通信半導体による省電力化と、通年7℃の天然冷熱＋地域排熱還元（消雪・養殖・農業）を自己完結させる循環階層。"},
-{id:"I1",l:"企業ノード // 東証プライム 6525",n:"KOKUSAI ELECTRIC",c:"富山市八尾・砺波市",p:"C1",x:-255,y:-110,z:130,r:12,h:"#38bdf8",role:"バッチ式ALD（原子層堆積）成膜装置 世界首位級",rel:"成膜・洗浄レイヤーの中核",d:"元インテル18A工場長ラインとも直結。砺波事業所の拡張に加え、米オレゴン州に約200億円の新デモ拠点を設け北米先端ファブ需要を捕捉。"},
-{id:"I2",l:"企業ノード // 東証プライム 7735",n:"SCREEN SPE ワークス",c:"富山県高岡市",p:"C1",x:-155,y:-110,z:220,r:12,h:"#38bdf8",role:"半導体ウエハ洗浄装置 世界シェア首位",rel:"成膜・洗浄レイヤーの中核",d:"半導体製造工程の約3割を占める洗浄プロセスの絶対王者。立山連峰由来の清冽な水環境と高岡の精密加工網で微細3Dパターンを守り抜く。"},
-{id:"I3",l:"企業ノード // 4021 ＆ 6981",n:"日産化学 ＆ 富山村田製作所",c:"富山市婦中町・滑川市",p:"C1",x:-245,y:-110,z:-15,r:12,h:"#38bdf8",role:"EUV露光用反射防止膜 ＆ 大電流対応MLCC",rel:"先端露光・基板電源の要衝",d:"日産化学（富山工場）がEUV反射防止膜で世界首位を握り、富山村田製作所が1,000W級AIチップの電圧変動を抑える超大容量コンデンサを供給。"},
-{id:"I4",l:"企業ノード // 東証プライム 6504",n:"富士電機パワーセミコン",c:"富山県滑川市",p:"C2",x:-145,y:-110,z:-225,r:12,h:"#fbbf24",role:"SiCパワー半導体モジュール ＆ 受変電設備",rel:"電源・特高変圧レイヤーの中核",d:"受変電機器とパワー半導体の両輪を保有。滑川拠点の高密度パッケージ技術により、データセンター内の電力変換ロス（10〜15%）を劇的に削減。"},
-{id:"I5",l:"企業ノード // 1930・9505・9503",n:"北陸電気工事 ＆ 黒部水力網",c:"富山市・黒部川水系",p:"C2",x:-20,y:-110,z:-260,r:12,h:"#fbbf24",role:"黒四ダム等の水力電源 ＆ 特高自営線施工",rel:"電源・特高変圧レイヤーの中核",d:"富山県と関電の水力DC供給協定に加え、北陸電気工事の特高受変電・自営線施工力により系統接続待ちを回避。北陸電工は過去最高益を更新。"},
-{id:"I6",l:"企業ノード // 東証プライム 5932",n:"三協立山 ＆ 富山アルミ加工網",c:"高岡市・射水市",p:"C3",x:35,y:-110,z:255,r:12,h:"#34d399",role:"液冷コールドプレート ＆ 銅アルミ異材バスバー",rel:"熱力学・液冷レイヤーの中核",d:"高伝熱アルミ押出技術と摩擦撹拌接合（FSW）により、Direct-to-Chip液冷部材や大電流バスバーを供給する北陸アルミ産業の急所。"},
-{id:"I7",l:"企業ノード // 6474 ＆ 非上場中核",n:"不二越 ＆ スギノマシン",c:"富山市・滑川市",p:"C3",x:175,y:-110,z:205,r:12,h:"#34d399",role:"クリーン搬送ロボット ＆ 超高圧水精密洗浄",rel:"熱力学・自動化レイヤーの中核",d:"不二越の精密軸受・クリーンルーム搬送ロボと、スギノマシンの超高圧水バリ取り洗浄技術が、巨大無人工場の24時間安定稼働を支える。"},
-{id:"I8",l:"企業ノード // 合弁拠点 ＆ 5016",n:"TPSCo（魚津・砺波）＆ JX金属",c:"魚津市・砺波市",p:"C4",x:260,y:-110,z:-25,r:12,h:"#c084fc",role:"光電融合デバイス量産 ＆ 光通信用InP基板",rel:"光電融合・水循環レイヤーの中核",d:"魚津・砺波への6,000億円規模投資で次世代光通信半導体を量産し東京〜富山間の遅延を1ms台へ短縮。JX金属もInP基板10倍増産で完全連動。"},
-{id:"I9",l:"地域インフラ // 入善・黒東扇状地",n:"入善7℃冷熱 ＆ 地域水利共同体",c:"入善町（深層水・扇状地伏流水）",p:"C4",x:185,y:-110,z:-195,r:12,h:"#c084fc",role:"通年7℃チラーレス冷却 ＆ 排熱カスケード還元",rel:"光電融合・水循環レイヤーの中核",d:"海洋深層水と扇状地伏流水でサーバーを直接冷やし、熱交換後の温水を消雪・養殖・農業へ還元。土地改良区と地元施工網が投機的SPCの乱開発を防ぐ。"}
+{id:"ROOT",l:"震源地（グローバル需要起点）",n:"US Terafab（米テキサス）",c:"米テキサス州グライムズ郡",p:"",x:0,y:155,z:0,r:22,h:"#f59e0b",role:"総投資1,190億ドル / 月産100万枚",rel:"最上位プロジェクト",d:"送電網パンクと水規制突破のため約19兆円の垂直統合ファブを構築。物理の関所を握る北陸・富山企業へ需要を波及させる起点。"},
+{id:"C1",l:"第1の関所 // 前工程・微細化",n:"成膜・超純水洗浄レイヤー",c:"富山市八尾・砺波〜高岡",p:"ROOT",x:-155,y:35,z:90,r:15,h:"#38bdf8",role:"1.4nm微細化・3D積層の歩留まり制御",rel:"テラファブ前工程に直結",d:"月産100万枚の歩留まりを決定づける中核階層。成膜・洗浄・露光材料の富山クラスターが支える。"},
+{id:"C2",l:"第2の関所 // エネルギー供給",n:"電源・特高変圧レイヤー",c:"黒部川水系・富山市・滑川市",p:"ROOT",x:-70,y:35,z:-140,r:15,h:"#fbbf24",role:"水力直結＆電力変換ロス削減",rel:"系統接続待ちの壁を突破",d:"都市部で数年待ちとなる送電網の壁に対し、黒部水力電源・特高自営線・SiCパワー半導体で解を示す電力階層。"},
+{id:"C3",l:"第3の関所 // 放熱・メカトロ",n:"熱力学・液冷・自動化レイヤー",c:"高岡市・射水市・富山市",p:"ROOT",x:85,y:35,z:140,r:15,h:"#34d399",role:"1kW超GPU液冷＆無人搬送",rel:"熱暴走の物理限界を突破",d:"空冷限界を超えた次世代GPUの熱を奪う液冷アルミ部材と、24時間無人稼働を支える精密ロボティクス階層。"},
+{id:"C4",l:"第4の関所 // 光通信・水循環",n:"光電融合・7℃天然冷熱レイヤー",c:"魚津市・砺波市・入善町",p:"ROOT",x:165,y:35,z:-85,r:15,h:"#c084fc",role:"遅延1ms光通信＆チラーレス水循環",rel:"通信電力と水消費を極小化",d:"光通信半導体による省電力化と、通年7℃天然冷熱＋排熱還元（消雪・養殖・農業）を完結させる循環階層。"},
+{id:"I1",l:"企業 // 東証プライム 6525",n:"KOKUSAI ELECTRIC",c:"富山市八尾・砺波市",p:"C1",x:-255,y:-110,z:130,r:12,h:"#38bdf8",role:"バッチ式ALD成膜装置 世界首位級",rel:"成膜・洗浄レイヤーの中核",d:"元インテル18A工場長ラインと直結。砺波拡張に加え米オレゴンに約200億円の新拠点を設け北米需要を捕捉。"},
+{id:"I2",l:"企業 // 東証プライム 7735",n:"SCREEN SPE ワークス",c:"富山県高岡市",p:"C1",x:-155,y:-110,z:220,r:12,h:"#38bdf8",role:"半導体ウエハ洗浄装置 世界首位",rel:"成膜・洗浄レイヤーの中核",d:"全工程の3割を占める洗浄プロセスの王者。立山の清冽な水環境と高岡の精密加工網で微細3Dパターンを保護。"},
+{id:"I3",l:"企業 // 4021 & 6981",n:"日産化学 & 富山村田製作所",c:"富山市婦中町・滑川市",p:"C1",x:-245,y:-110,z:-15,r:12,h:"#38bdf8",role:"EUV反射防止膜 & 大電流MLCC",rel:"先端露光・基板電源の要衝",d:"日産化学がEUV反射防止膜で世界首位、富山村田が1,000W級GPU基板の電圧変動を抑える大容量コンデンサを供給。"},
+{id:"I4",l:"企業 // 東証プライム 6504",n:"富士電機パワーセミコン",c:"富山県滑川市",p:"C2",x:-145,y:-110,z:-225,r:12,h:"#fbbf24",role:"SiCパワー半導体 & 受変電設備",rel:"電源・特高変圧レイヤーの中核",d:"受変電機器とパワー半導体の両輪を保有。滑川拠点の技術によりデータセンター内の電力変換ロスを劇的に削減。"},
+{id:"I5",l:"企業 // 1930・9505・9503",n:"北陸電気工事 & 黒部水力網",c:"富山市・黒部川水系",p:"C2",x:-20,y:-110,z:-260,r:12,h:"#fbbf24",role:"黒四水力電源 & 特高自営線施工",rel:"電源・特高変圧レイヤーの中核",d:"富山県と関電の水力供給協定に加え、北陸電工の特高受変電施工力で系統接続待ちを回避。過去最高益を更新。"},
+{id:"I6",l:"企業 // 東証プライム 5932",n:"三協立山 & 富山アルミ加工網",c:"高岡市・射水市",p:"C3",x:35,y:-110,z:255,r:12,h:"#34d399",role:"液冷プレート & 銅アルミバスバー",rel:"熱力学・液冷レイヤーの中核",d:"高伝熱アルミ押出と摩擦撹拌接合(FSW)により液冷部材や大電流バスバーを供給する北陸アルミ産業の急所。"},
+{id:"I7",l:"企業 // 6474 & 非上場中核",n:"不二越 & スギノマシン",c:"富山市・滑川市",p:"C3",x:175,y:-110,z:205,r:12,h:"#34d399",role:"クリーン搬送ロボ & 超高圧水洗浄",rel:"熱力学・自動化レイヤーの中核",d:"不二越のクリーン搬送ロボとスギノマシンの超高圧水精密洗浄技術が、24時間無人稼働ファブの歩留まりを支える。"},
+{id:"I8",l:"企業 // 合弁 & 5016",n:"TPSCo & JX金属",c:"魚津市・砺波市",p:"C4",x:260,y:-110,z:-25,r:12,h:"#c084fc",role:"光電融合デバイス & 光通信InP基板",rel:"光電融合・水循環レイヤーの中核",d:"魚津・砺波への6,000億円投資で次世代光通信半導体を量産し遅延を1ms台へ短縮。JX金属もInP基板10倍増産。"},
+{id:"I9",l:"インフラ // 入善・黒東扇状地",n:"入善7℃冷熱 & 地域水利共同体",c:"入善町（深層水・伏流水）",p:"C4",x:185,y:-110,z:-195,r:12,h:"#c084fc",role:"通年7℃冷却 & 排熱カスケード",rel:"光電融合・水循環レイヤーの中核",d:"海洋深層水と伏流水でサーバーを冷やし温水を消雪・養殖・農業へ還元。土地改良区と地元施工網が投機的SPCを防ぐ。"}
 ];
 var cw=document.getElementById("cw"),cv=document.getElementById("cv"),ctx=cv.getContext("2d"),ins=document.getElementById("ins"),fp=document.getElementById("flt");
 var mp={},pk=[],rY=0.45,rX=0.24,zm=1.15,au=true,dg=false,lx=0,ly=0,pd=0,mv=false,fl="ALL",sl="I1";
 for(var i=0;i<ns.length;i++)mp[ns[i].id]=ns[i];
 for(var j=0;j<ns.length;j++)if(ns[j].p)pk.push({a:mp[ns[j].p],b:ns[j],t:Math.random(),v:0.006});
 function rsz(){cv.width=cw.clientWidth;cv.height=cw.clientHeight;}rsz();window.addEventListener("resize",rsz);
-function show(n){sl=n.id;ins.style.borderTopColor=n.h;ins.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;"><div><div style="color:'+n.h+';font-weight:700;font-size:11px;">'+n.l+'</div><div style="color:#fff;font-weight:800;font-size:17px;margin-top:2px;">'+n.n+'</div></div><span style="background:#1e293b;border:1px solid '+n.h+';color:#f8fafc;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;">'+n.rel+'</span></div><div class="grid"><div class="box"><div class="lbl">物理拠点・エリア</div><div class="val" style="color:#34d399;">'+n.c+'</div></div><div class="box"><div class="lbl">握っている物理の関所（中核機能）</div><div class="val" style="color:#fbbf24;">'+n.role+'</div></div></div><div style="background:#1e293b;padding:10px 12px;border-radius:6px;color:#e2e8f0;line-height:1.6;">'+n.d+'</div>';}
+function show(n){sl=n.id;ins.style.borderTopColor=n.h;ins.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;"><div><div style="color:'+n.h+';font-weight:700;font-size:11px;">'+n.l+'</div><div style="color:#fff;font-weight:800;font-size:16px;margin-top:2px;">'+n.n+'</div></div><span style="background:#1e293b;border:1px solid '+n.h+';color:#f8fafc;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;">'+n.rel+'</span></div><div class="grid"><div class="box"><div class="lbl">物理拠点・エリア</div><div class="val" style="color:#34d399;">'+n.c+'</div></div><div class="box"><div class="lbl">握っている物理の関所</div><div class="val" style="color:#fbbf24;">'+n.role+'</div></div></div><div style="background:#1e293b;padding:9px 11px;border-radius:6px;color:#e2e8f0;line-height:1.55;">'+n.d+'</div>';}
 var fls=[["ALL","全体"],["C1","①成膜"],["C2","②電源"],["C3","③液冷"],["C4","④光・水"]];
 function rBtn(){fp.innerHTML="";for(var i=0;i<fls.length;i++){(function(f){var b=document.createElement("button");b.className=fl===f[0]?"btn act":"btn";b.textContent=f[1];b.onclick=function(){fl=f[0];rBtn();};fp.appendChild(b);})(fls[i]);}var ab=document.createElement("button");ab.className=au?"btn act":"btn";ab.textContent=au?"回転:ON":"回転:OFF";ab.onclick=function(){au=!au;rBtn();};fp.appendChild(ab);var z1=document.createElement("button");z1.className="btn";z1.textContent="＋拡大";z1.onclick=function(){zm=Math.min(3.5,zm+0.35);};fp.appendChild(z1);var z2=document.createElement("button");z2.className="btn";z2.textContent="－縮小";z2.onclick=function(){zm=Math.max(0.55,zm-0.35);};fp.appendChild(z2);var zr=document.createElement("button");zr.className="btn";zr.textContent="標準";zr.onclick=function(){zm=1.15;};fp.appendChild(zr);}
 show(mp[sl]);rBtn();
