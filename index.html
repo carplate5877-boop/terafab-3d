@@ -7,14 +7,14 @@
 <style>
 body{margin:0;padding:0;background:#060b19;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
 #app{width:100%;max-width:900px;margin:0 auto;background:#060b19;border:1px solid #1e293b;border-radius:12px;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column}
-#cw{position:relative;width:100%;height:460px;background:#060b19;flex-shrink:0}
+#cw{position:relative;width:100%;height:490px;background:#060b19;flex-shrink:0}
 #cv{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .hud{position:absolute;top:10px;left:12px;right:12px;z-index:5;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:6px}
 .bdg{display:inline-block;background:#0c2d48;border:1px solid #38bdf8;color:#38bdf8;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;margin-bottom:3px}
 .ttl{font-size:15px;font-weight:800;color:#fff}
 .sub{font-size:10px;color:#94a3b8;margin-top:2px}
 .env-box{pointer-events:auto;background:rgba(15,23,42,0.88);border:1px solid #334155;border-radius:7px;padding:5px 9px;font-size:10px;line-height:1.45;text-align:right}
-.sc-bar{position:absolute;top:74px;left:12px;z-index:6;display:flex;gap:4px;flex-wrap:wrap}
+.sc-bar{pointer-events:auto;width:100%;display:flex;gap:5px;flex-wrap:wrap;margin-top:3px}
 .sbtn{background:rgba(15,23,42,0.9);border:1px solid #334155;color:#cbd5e1;font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:5px;cursor:pointer}
 .sbtn.on{background:#4f46e5;border-color:#a5b4fc;color:#fff;box-shadow:0 0 10px rgba(99,102,241,0.45)}
 .sbtn.nyz{border-color:#c084fc;color:#e9d5ff}
@@ -45,17 +45,20 @@ body{margin:0;padding:0;background:#060b19;color:#f8fafc;font-family:-apple-syst
 </head>
 <body>
 <div id="app">
-  <div id="cw">
+   <div id="cw">
     <canvas id="cv"></canvas>
     <div class="hud">
       <div>
-        <div class="bdg">TERAFAB x TOYAMA // LIVE DIGITAL TWIN Ver.4.1</div>
+        <div class="bdg">TERAFAB x TOYAMA // LIVE DIGITAL TWIN Ver.4.2</div>
         <div class="ttl">水と電力とシリコンの交差点 ── 3D作戦司令室</div>
         <div class="sub">琥珀粒＝CAPEX需要 / 青緑粒＝物理供給 / 入善三重破線＝主権カーネル防壁</div>
       </div>
       <div class="env-box" id="env-hud">株価スナップショット接続中...</div>
+      <div class="sc-bar" id="sc-bar"></div>
     </div>
-    <div class="sc-bar" id="sc-bar"></div>
+    <div class="flt" id="flt"></div>
+  </div>
+
     <div class="flt" id="flt"></div>
   </div>
   <div class="ins" id="ins"></div>
@@ -275,22 +278,40 @@ function drawArcSegs(cx,cy,cz,rd,segs,phase,col,lw){
   ctx.globalAlpha=1;
 }
 
-function drawNyuzenKernel(n){
+function drawNyuzenRings(n){
   var t=tickCnt;
   drawArcSegs(n.x,n.y,n.z,27,10,mul(t,0.018),"#38bdf8",2.1);
   drawArcSegs(n.x,n.y,n.z,41,12,mul(-t,0.013),"#34d399",2.1);
   drawArcSegs(n.x,n.y,n.z,56,14,mul(t,0.008),"#f59e0b",2.4);
 
-  var labels=[
-    {dx:44,dy:12,dz:18,txt:"①水利合意FW",col:"#38bdf8"},
-    {dx:-48,dy:2,dz:16,txt:"②7℃カスケード",col:"#34d399"},
-{dx:0,dy:-26,dz:56,txt:"③原状回復信託",col:"#f59e0b"}
-];
-ctx.font="bold 10px sans-serif";ctx.textAlign="center";
-for(var i=0;i<labels.length;i++){
-var lb=labels[i],lp=prj(n.x+lb.dx,n.y+lb.dy,n.z+lb.dz);
-ctx.lineWidth=3;ctx.strokeStyle="rgba(6,11,25,0.92)";ctx.strokeText(lb.txt,lp.x,lp.y);
-ctx.fillStyle=lb.col;ctx.fillText(lb.txt,lp.x,lp.y);
+  var ph=(t%90)/90;
+  var rad=spcTestMode==="SPC"?(ph<0.55?96-mul(ph/0.55,39):57+mul((ph-0.55)/0.45,32)):96-mul(ph,82);
+  var cy=Math.cos(rY),sy=Math.sin(rY);
+  var rx=mul(cy,0.72)-mul(sy,0.69),rz=mul(-sy,0.72)-mul(cy,0.69);
+  var sp=prj(n.x+mul(rx,rad),n.y+8,n.z+mul(rz,rad));
+  ctx.beginPath();ctx.arc(sp.x,sp.y,4.3,0,PI2);
+  ctx.fillStyle=spcTestMode==="SPC"?"#ef4444":"#4ade80";ctx.fill();
+}
+
+function drawNyuzenLabels(n){
+  var cy=Math.cos(rY),sy=Math.sin(rY);
+  var rx=cy,rz=-sy,fx=-sy,fz=-cy;
+  var anchors=[
+    {r:35,f:10,y:18,txt:"①水利合意FW",col:"#38bdf8"},
+    {r:-38,f:10,y:12,txt:"②7℃カスケード",col:"#34d399"},
+    {r:0,f:58,y:-16,txt:"③原状回復信託",col:"#f59e0b"}
+  ];
+  ctx.font="bold 10.5px sans-serif";ctx.textAlign="center";
+  ctx.globalAlpha=1;
+  for(var i=0;i<anchors.length;i++){
+    var a=anchors[i];
+    var wx=n.x+mul(rx,a.r)+mul(fx,a.f);
+    var wy=n.y+a.y;
+    var wz=n.z+mul(rz,a.r)+mul(fz,a.f);
+    var lp=prj(wx,wy,wz);
+    ctx.lineWidth=3.5;ctx.strokeStyle="rgba(6,11,25,0.95)";ctx.strokeText(a.txt,lp.x,lp.y);
+    ctx.fillStyle=a.col;ctx.fillText(a.txt,lp.x,lp.y);
+  }
 }
 var ph=(t%90)/90;
 var rad=spcTestMode==="SPC"?(ph<0.55?96-mul(ph/0.55,39):57+mul((ph-0.55)/0.45,32)):96-mul(ph,82);
@@ -344,29 +365,38 @@ ctx.beginPath();ctx.arc(op.x,op.y,mul(2.8,op.s),0,PI2);
 ctx.fillStyle="#f0abfc";ctx.globalAlpha=0.95;ctx.fill();
 }
 }
-if(sl==="I9")drawNyuzenKernel(mp.I9);
-var st=ns.slice().sort(function(a,b){return b.pz-a.pz;});
-for(var m=0;m<st.length;m++){
-var nd=st[m];if(nd.orbOnly&&scaleMode!=="1TW")continue;
-var rd=Math.max(5,mul(nd.r,nd.ps)),df=nd.pz>80?0.45:1;
-ctx.globalAlpha=nd.vs?df:0.12;
-var pr=nodePriority(nd);
-if(pr.lv>0&&nd.vs){
-var pul=1.42+mul(Math.sin(mul(tickCnt,0.08+mul(pr.lv,0.02))),0.14);
-ctx.beginPath();ctx.arc(nd.px,nd.py,mul(rd,pul),0,PI2);
-ctx.strokeStyle=pr.col;ctx.lineWidth=pr.lv>=2?2.4:1.4;ctx.stroke();
-}
-var g=ctx.createRadialGradient(nd.px-mul(rd,0.3),nd.py-mul(rd,0.3),mul(rd,0.1),nd.px,nd.py,mul(rd,1.4));
-g.addColorStop(0,"#fff");g.addColorStop(0.35,nd.h);g.addColorStop(1,"#060b19");
-ctx.beginPath();ctx.arc(nd.px,nd.py,rd,0,PI2);ctx.fillStyle=g;ctx.fill();
-if(nd.id===sl){ctx.strokeStyle="#fff";ctx.lineWidth=2.5;ctx.stroke();}
-var fs=Math.max(11,Math.min(24,Math.round(mul(12.5,nd.ps)+1)));
-ctx.font="bold "+fs+"px sans-serif";ctx.textAlign="center";
-ctx.lineWidth=3.5;ctx.strokeStyle="rgba(6,11,25,0.9)";ctx.strokeText(nd.n,nd.px,nd.py-rd-6);
-ctx.fillStyle="#fff";ctx.fillText(nd.n,nd.px,nd.py-rd-6);
-}
-ctx.globalAlpha=1;
-requestAnimationFrame(tk);
+  if(sl==="I9")drawNyuzenRings(mp.I9);
+
+  var st=ns.slice().sort(function(a,b){return b.pz-a.pz;});
+  for(var m=0;m<st.length;m++){
+    var nd=st[m];if(nd.orbOnly&&scaleMode!=="1TW")continue;
+    var isSel=(nd.id===sl);
+    var rd=Math.max(5,mul(nd.r,nd.ps)),df=nd.pz>80?0.45:1;
+    ctx.globalAlpha=nd.vs?(sl==="I9"&&!isSel?mul(df,0.55):df):0.12;
+
+    var pr=nodePriority(nd);
+    if(pr.lv>0&&nd.vs){
+      var pul=1.42+mul(Math.sin(mul(tickCnt,0.08+mul(pr.lv,0.02))),0.14);
+      ctx.beginPath();ctx.arc(nd.px,nd.py,mul(rd,pul),0,PI2);
+      ctx.strokeStyle=pr.col;ctx.lineWidth=pr.lv>=2?2.4:1.4;ctx.stroke();
+    }
+    var g=ctx.createRadialGradient(nd.px-mul(rd,0.3),nd.py-mul(rd,0.3),mul(rd,0.1),nd.px,nd.py,mul(rd,1.4));
+    g.addColorStop(0,"#fff");g.addColorStop(0.35,nd.h);g.addColorStop(1,"#060b19");
+    ctx.beginPath();ctx.arc(nd.px,nd.py,rd,0,PI2);ctx.fillStyle=g;ctx.fill();
+    if(isSel){ctx.strokeStyle="#fff";ctx.lineWidth=2.5;ctx.stroke();}
+
+    var dim=(!isSel&&(sl==="I9"||nd.pz>40));
+    ctx.globalAlpha=!nd.vs?0.1:(dim?0.26:1);
+    var baseFs=isSel?13.5:(dim?10.5:12);
+    var fs=Math.max(10,Math.min(24,Math.round(mul(baseFs,nd.ps)+1)));
+    ctx.font="bold "+fs+"px sans-serif";ctx.textAlign="center";
+    ctx.lineWidth=isSel?4:3;ctx.strokeStyle="rgba(6,11,25,0.92)";ctx.strokeText(nd.n,nd.px,nd.py-rd-6);
+    ctx.fillStyle=isSel?"#fff":"#e2e8f0";ctx.fillText(nd.n,nd.px,nd.py-rd-6);
+  }
+
+  if(sl==="I9")drawNyuzenLabels(mp.I9);
+  ctx.globalAlpha=1;
+  requestAnimationFrame(tk);
 }
 function loadLive(){
 var ts="?t="+Date.now();
