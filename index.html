@@ -294,9 +294,9 @@ function drawNyuzenLabels(n){
   var cy=Math.cos(rY),sy=Math.sin(rY);
   var rx=cy,rz=-sy,fx=-sy,fz=-cy;
   var anchors=[
-    {r:35,f:10,y:18,txt:"①水利合意FW",col:"#38bdf8"},
-    {r:-38,f:10,y:12,txt:"②7℃カスケード",col:"#34d399"},
-    {r:0,f:58,y:-16,txt:"③原状回復信託",col:"#f59e0b"}
+    {r:78,f:12,y:42,txt:"①水利合意FW",col:"#38bdf8"},
+    {r:-82,f:12,y:-6,txt:"②7℃カスケード",col:"#34d399"},
+    {r:0,f:64,y:-46,txt:"③原状回復信託",col:"#f59e0b"}
   ];
   ctx.font="bold 10.5px sans-serif";ctx.textAlign="center";
   ctx.globalAlpha=1;
@@ -310,6 +310,7 @@ function drawNyuzenLabels(n){
     ctx.fillStyle=a.col;ctx.fillText(a.txt,lp.x,lp.y);
   }
 }
+
 function tk(){
 tickCnt++;
 if(tRY!==null){
@@ -374,7 +375,7 @@ ctx.fillStyle="#f0abfc";ctx.globalAlpha=0.95;ctx.fill();
     g.addColorStop(0,"#fff");g.addColorStop(0.35,nd.h);g.addColorStop(1,"#060b19");
     ctx.beginPath();ctx.arc(nd.px,nd.py,rd,0,PI2);ctx.fillStyle=g;ctx.fill();
     if(isSel){ctx.strokeStyle="#fff";ctx.lineWidth=2.5;ctx.stroke();}
-
+    if(sl==="I9"&&!isSel)continue;
     var dim=(!isSel&&(sl==="I9"||nd.pz>40));
     ctx.globalAlpha=!nd.vs?0.1:(dim?0.26:1);
     var baseFs=isSel?13.5:(dim?10.5:12);
