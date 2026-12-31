@@ -313,13 +313,6 @@ function drawNyuzenLabels(n){
     ctx.fillStyle=a.col;ctx.fillText(a.txt,lp.x,lp.y);
   }
 }
-var ph=(t%90)/90;
-var rad=spcTestMode==="SPC"?(ph<0.55?96-mul(ph/0.55,39):57+mul((ph-0.55)/0.45,32)):96-mul(ph,82);
-var ang=0.95;
-var sp=prj(n.x+mul(Math.cos(ang),rad),n.y+8,n.z+mul(Math.sin(ang),rad));
-ctx.beginPath();ctx.arc(sp.x,sp.y,4.2,0,PI2);
-ctx.fillStyle=spcTestMode==="SPC"?"#ef4444":"#4ade80";ctx.fill();
-}
 function tk(){
 tickCnt++;
 if(tRY!==null){
