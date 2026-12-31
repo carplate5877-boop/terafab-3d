@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>TERAFAB x TOYAMA 3D Map Ver.4.0 Live OS</title>
+<title>TERAFAB x TOYAMA 3D Map Ver.4.1 Sovereign Kernel</title>
 <style>
 body{margin:0;padding:0;background:#060b19;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
 #app{width:100%;max-width:900px;margin:0 auto;background:#060b19;border:1px solid #1e293b;border-radius:12px;overflow:hidden;box-sizing:border-box;display:flex;flex-direction:column}
-#cw{position:relative;width:100%;height:450px;background:#060b19;flex-shrink:0}
+#cw{position:relative;width:100%;height:460px;background:#060b19;flex-shrink:0}
 #cv{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .hud{position:absolute;top:10px;left:12px;right:12px;z-index:5;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:6px}
 .bdg{display:inline-block;background:#0c2d48;border:1px solid #38bdf8;color:#38bdf8;font-size:10px;font-weight:800;padding:2px 7px;border-radius:4px;margin-bottom:3px}
@@ -17,6 +17,8 @@ body{margin:0;padding:0;background:#060b19;color:#f8fafc;font-family:-apple-syst
 .sc-bar{position:absolute;top:74px;left:12px;z-index:6;display:flex;gap:4px;flex-wrap:wrap}
 .sbtn{background:rgba(15,23,42,0.9);border:1px solid #334155;color:#cbd5e1;font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:5px;cursor:pointer}
 .sbtn.on{background:#4f46e5;border-color:#a5b4fc;color:#fff;box-shadow:0 0 10px rgba(99,102,241,0.45)}
+.sbtn.nyz{border-color:#c084fc;color:#e9d5ff}
+.sbtn.nyz.on{background:#7e22ce;border-color:#f0abfc;color:#fff;box-shadow:0 0 10px rgba(192,132,252,0.5)}
 .flt{position:absolute;bottom:8px;left:10px;right:10px;z-index:6;display:flex;flex-wrap:wrap;gap:4px}
 .btn{background:rgba(15,23,42,0.92);border:1px solid #334155;color:#cbd5e1;font-size:11px;padding:5px 9px;border-radius:6px;cursor:pointer}
 .act{background:#0284c7;border-color:#38bdf8;color:#fff;font-weight:700}
@@ -28,6 +30,15 @@ body{margin:0;padding:0;background:#060b19;color:#f8fafc;font-family:-apple-syst
 .q-strip{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
 .q-chip{flex:1;min-width:195px;background:#111827;border:1px solid #334155;border-radius:7px;padding:7px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .up{color:#4ade80}.dn{color:#f87171}
+.kernel-box{background:#090d16;border:1px solid #a855f7;border-radius:9px;padding:10px 12px;margin-bottom:10px}
+.k-hdr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding-bottom:8px;margin-bottom:8px;border-bottom:1px dashed #334155}
+.k-badge{background:#3b0764;border:1px solid #c084fc;color:#f3e8ff;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:4px}
+.k-rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:7px;margin-bottom:8px}
+.k-ring-item{background:#111827;border-left:3px solid #38bdf8;padding:6px 9px;border-radius:5px;font-size:11px;line-height:1.45}
+.k-test{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.kt-btn{font-size:11px;font-weight:700;padding:5px 10px;border-radius:6px;cursor:pointer;border:1px solid #334155;background:#1e293b;color:#cbd5e1}
+.kt-btn.on-bad{background:#450a0a;border-color:#ef4444;color:#fecaca}
+.kt-btn.on-ok{background:#052e16;border-color:#22c55e;color:#bbf7d0}
 .nav-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid #1e293b;font-size:11px}
 .nlink{color:#38bdf8;text-decoration:none;font-weight:700;background:#0c192c;border:1px solid #0284c7;padding:4px 9px;border-radius:6px}
 </style>
@@ -38,9 +49,9 @@ body{margin:0;padding:0;background:#060b19;color:#f8fafc;font-family:-apple-syst
     <canvas id="cv"></canvas>
     <div class="hud">
       <div>
-        <div class="bdg">TERAFAB x TOYAMA // LIVE DIGITAL TWIN Ver.4.0</div>
+        <div class="bdg">TERAFAB x TOYAMA // LIVE DIGITAL TWIN Ver.4.1</div>
         <div class="ttl">水と電力とシリコンの交差点 ── 3D作戦司令室</div>
-        <div class="sub">琥珀粒＝CAPEX需要 / 青緑粒＝物理供給 / 外輪パルス＝指値ロックオン</div>
+        <div class="sub">琥珀粒＝CAPEX需要 / 青緑粒＝物理供給 / 入善三重破線＝主権カーネル防壁</div>
       </div>
       <div class="env-box" id="env-hud">株価スナップショット接続中...</div>
     </div>
@@ -62,318 +73,341 @@ var ns=[
 {id:"C2",l:"第2の関所 // エネルギー供給",n:"電源・特高変圧レイヤー",c:"黒部川水系・富山市・滑川市",p:"ROOT",x:-70,y:30,z:-140,r:15,h:"#fbbf24",codes:["6617","9503","1930"],sim:"power",role:"特高変圧器(#6617)・水力直結＆ロス削減",rel:"系統接続待ちの壁を突破",d:"納期2〜3年待ちの特高変圧器（東光高岳）と黒部水力電源・特高自営線・SiCパワー半導体で送電網の壁に解を示す電力階層。"},
 {id:"C3",l:"第3の関所 // 放熱・メカトロ",n:"熱力学・液冷・窒化アルミ放熱",c:"高岡市・射水市・富山市",p:"ROOT",x:85,y:30,z:140,r:15,h:"#34d399",codes:["4043","5932","6474"],sim:"water_thermal",role:"窒化アルミ世界7割(#4043)・液冷＆無人化",rel:"地上液冷＋1TW宇宙放射冷却",d:"地上GPU液冷から宇宙空間の赤外線放射冷却まで必須の高純度窒化アルミ（トクヤマ）と、北陸アルミ液冷・無人搬送ロボが融合する熱力学階層。"},
 {id:"C4",l:"第4の関所 // 光通信・水循環・主権",n:"光電融合・7℃冷熱・SPC防衛層",c:"魚津市・砺波市・入善町",p:"ROOT",x:165,y:30,z:-85,r:15,h:"#c084fc",codes:["5016","4901","4307"],sim:"governance",role:"遅延1ms光通信＆入善SPC型チェック",rel:"通信電力極小化＋地域主権",d:"光通信半導体による省電力化と、通年7℃天然冷熱＋排熱還元（消雪・農業）およびペーパーSPC排除を完結させる循環・主権階層。"},
-{id:"I1",l:"企業 // 東証プライム 6525",n:"KOKUSAI ELECTRIC",c:"富山市八尾・砺波市",p:"C1",x:-255,y:-112,z:130,r:12,h:"#38bdf8",codes:["6525"],sim:"silicon",orbBeam:true,role:"バッチ式ALD成膜装置 世界首位級",rel:"成膜・洗浄レイヤーの中核",d:"HBM積層・GAA(2nm/1.4nm)に不可欠なバッチ成膜の王者。八尾R&Dと砺波新工場から世界の先端ファブへ供給ビームを送る。"},
-{id:"I2",l:"企業 // 東証プライム 7735",n:"SCREEN SPE ワークス",c:"富山県高岡市",p:"C1",x:-155,y:-112,z:220,r:12,h:"#38bdf8",codes:["7735"],sim:"water_thermal",orbBeam:true,role:"半導体ウエハ洗浄装置 世界首位",rel:"成膜・洗浄レイヤーの中核",d:"全工程の3割を占め大量の超純水を使う洗浄プロセスの王者。立山の清冽な水環境と高岡の精密加工網で微細3Dパターンを保護。"},
-{id:"I3",l:"企業 // 4021 & 6981",n:"日産化学 & 富山村田製作所",c:"富山市婦中町・滑川市",p:"C1",x:-245,y:-112,z:-15,r:12,h:"#38bdf8",codes:["4021","6981"],sim:"silicon",orbBeam:true,role:"EUV反射防止膜(ARC) & 大電流MLCC",rel:"先端露光・基板電源の要衝",d:"婦中マザー工場の日産化学がEUV/ArF反射防止膜で世界首位級、富山村田が1,000W級GPU基板の電圧変動を抑える大容量コンデンサを供給。"},
-{id:"I4",l:"企業 // 東証プライム 6504",n:"富士電機パワーセミコン",c:"富山県滑川市",p:"C2",x:-145,y:-112,z:-225,r:12,h:"#fbbf24",codes:["6504"],sim:"power",role:"SiCパワー半導体 & 特高受変電設備",rel:"電源・特高変圧レイヤーの中核",d:"受変電機器とパワー半導体の両輪を保有。滑川拠点の技術によりデータセンター内の電力変換ロスを劇的に削減。"},
-{id:"I5",l:"企業 // 1930・9503・9505",n:"北陸電気工事 & 黒部水力網",c:"富山市・黒部川水系",p:"C2",x:-20,y:-112,z:-260,r:12,h:"#fbbf24",codes:["1930","9503","9505"],sim:"power",role:"黒四水力電源 & 特高自営線・現場施工",rel:"電源・特高変圧レイヤーの中核",d:"関電・北陸電の水力基盤と、北陸電気工事(#1930)の特高受変電・クリーンルーム施工網が直結し、系統接続待ちの壁を現場施工力で突破。"},
-{id:"I6",l:"企業 // 東証プライム 5932",n:"三協立山 & 富山アルミ加工網",c:"高岡市・射水市",p:"C3",x:35,y:-112,z:255,r:12,h:"#34d399",codes:["5932","4043"],sim:"water_thermal",role:"液冷プレート & 銅アルミバスバー",rel:"熱力学・液冷レイヤーの中核",d:"高伝熱アルミ押出と摩擦撹拌接合(FSW)により液冷部材や大電流バスバーを供給する北陸アルミ産業の急所。"},
-{id:"I7",l:"企業 // 6474 & 非上場中核",n:"不二越 & スギノマシン",c:"富山市・滑川市",p:"C3",x:175,y:-112,z:205,r:12,h:"#34d399",codes:["6474"],sim:"silicon",role:"クリーン搬送ロボ & 超高圧水洗浄",rel:"熱力学・自動化レイヤーの中核",d:"不二越のクリーン搬送ロボとスギノマシンの超高圧水精密洗浄技術が、熟練工不足に悩む24時間無人稼働ファブの歩留まりを支える。"},
-{id:"I8",l:"企業 // 合弁 & 5016",n:"TPSCo & JX金属",c:"魚津市・砺波市",p:"C4",x:260,y:-112,z:-25,r:12,h:"#c084fc",codes:["5016"],sim:"silicon",orbBeam:true,role:"光電融合デバイス & 宇宙光通信InP基板",rel:"光電融合・軌道レーザー通信の要",d:"魚津・砺波拠点での次世代光半導体に加え、JX金属(#5016)のInP基板が地上IOWN網と1TW軌道衛星間レーザー通信の双方を握る。"},
-{id:"I9",l:"インフラ主権 // 入善・黒東扇状地",n:"入善7℃冷熱 & 地域水利共同体",c:"入善町（上飯野・黒東第二・深層水）",p:"C4",x:185,y:-112,z:-195,r:13,h:"#c084fc",codes:["1930","9503"],sim:"governance",shield:true,role:"通年7℃冷却・消雪還元 & SPC三重防壁",rel:"地域インフラ主権・型チェック要塞",d:"海洋深層水と扇状地伏流水で冷却し温水を消雪・農業へカスケード還元。【三重防壁】①土地改良区3,680名合意 ②着工前原状回復信託 ③親会社連帯保証により食い逃げSPCを排除。"}
+{id:"I1",l:"可動資産(矛) // 東証プライム 6525",n:"KOKUSAI ELECTRIC",c:"富山市八尾・砺波市",p:"C1",x:-255,y:-112,z:130,r:12,h:"#38bdf8",codes:["6525"],sim:"silicon",orbBeam:true,role:"バッチ式ALD成膜装置 世界首位級",rel:"成膜・洗浄レイヤーの中核",d:"HBM積層・GAA(2nm/1.4nm)に不可欠なバッチ成膜の王者。八尾R&Dと砺波新工場から世界の先端ファブへ供給ビームを送る。"},
+{id:"I2",l:"可動資産(矛) // 東証プライム 7735",n:"SCREEN SPE ワークス",c:"富山県高岡市",p:"C1",x:-155,y:-112,z:220,r:12,h:"#38bdf8",codes:["7735"],sim:"water_thermal",orbBeam:true,role:"半導体ウエハ洗浄装置 世界首位",rel:"成膜・洗浄レイヤーの中核",d:"全工程の3割を占め大量の超純水を使う洗浄プロセスの王者。立山の清冽な水環境と高岡の精密加工網で微細3Dパターンを保護。"},
+{id:"I3",l:"可動資産(矛) // 4021 & 6981",n:"日産化学 & 富山村田製作所",c:"富山市婦中町・滑川市",p:"C1",x:-245,y:-112,z:-15,r:12,h:"#38bdf8",codes:["4021","6981"],sim:"silicon",orbBeam:true,role:"EUV反射防止膜(ARC) & 大電流MLCC",rel:"先端露光・基板電源の要衝",d:"婦中マザー工場の日産化学がEUV/ArF反射防止膜で世界首位級、富山村田が1,000W級GPU基板の電圧変動を抑える大容量コンデンサを供給。"},
+{id:"I4",l:"可動資産(矛) // 東証プライム 6504",n:"富士電機パワーセミコン",c:"富山県滑川市",p:"C2",x:-145,y:-112,z:-225,r:12,h:"#fbbf24",codes:["6504"],sim:"power",role:"SiCパワー半導体 & 特高受変電設備",rel:"電源・特高変圧レイヤーの中核",d:"受変電機器とパワー半導体の両輪を保有。滑川拠点の技術によりデータセンター内の電力変換ロスを劇的に削減。"},
+{id:"I5",l:"地域電設・電源 // 1930・9503・9505",n:"北陸電気工事 & 黒部水力網",c:"富山市・黒部川水系",p:"C2",x:-20,y:-112,z:-260,r:12,h:"#fbbf24",codes:["1930","9503","9505"],sim:"power",role:"黒四水力電源 & 特高自営線・現場施工",rel:"電源・特高変圧レイヤーの中核",d:"関電・北陸電の水力基盤と、北陸電気工事(#1930)の特高受変電・クリーンルーム施工網が直結し、系統接続待ちの壁を現場施工力で突破。"},
+{id:"I6",l:"可動資産(矛) // 東証プライム 5932",n:"三協立山 & 富山アルミ加工網",c:"高岡市・射水市",p:"C3",x:35,y:-112,z:255,r:12,h:"#34d399",codes:["5932","4043"],sim:"water_thermal",role:"液冷プレート & 銅アルミバスバー",rel:"熱力学・液冷レイヤーの中核",d:"高伝熱アルミ押出と摩擦撹拌接合(FSW)により液冷部材や大電流バスバーを供給する北陸アルミ産業の急所。"},
+{id:"I7",l:"可動資産(矛) // 6474 & 非上場中核",n:"不二越 & スギノマシン",c:"富山市・滑川市",p:"C3",x:175,y:-112,z:205,r:12,h:"#34d399",codes:["6474"],sim:"silicon",role:"クリーン搬送ロボ & 超高圧水洗浄",rel:"熱力学・自動化レイヤーの中核",d:"不二越のクリーン搬送ロボとスギノマシンの超高圧水精密洗浄技術が、熟練工不足に悩む24時間無人稼働ファブの歩留まりを支える。"},
+{id:"I8",l:"可動資産(矛) // 合弁 & 5016",n:"TPSCo & JX金属",c:"魚津市・砺波市",p:"C4",x:260,y:-112,z:-25,r:12,h:"#c084fc",codes:["5016"],sim:"silicon",orbBeam:true,role:"光電融合デバイス & 宇宙光通信InP基板",rel:"光電融合・軌道レーザー通信の要",d:"魚津・砺波拠点での次世代光半導体に加え、JX金属(#5016)のInP基板が地上IOWN網と1TW軌道衛星間レーザー通信の双方を握る。"},
+{id:"I9",l:"地域主権カーネル(盾) // 非上場・市場買収不可",n:"入善7℃冷熱 & 地域水利共同体",c:"入善町（上飯野43ha・黒東第二・深層水）",p:"C4",x:185,y:-112,z:-195,r:14,h:"#c084fc",codes:["1930","9503"],sim:"governance",shield:true,role:"通年7℃冷却・消雪還元 & SPC三重コンパイル審査",rel:"Root主権OS（審査官）",d:"I1〜I8が資本で買える『技術の点（矛）』であるのに対し、入善は扇状地水脈・深層水・66kV/77kV特高網・土地改良区3,680名が一体化した『市場で買えない面（マザーボード）』。単体SPCの食い逃げを弾き、長期共生する実業連合だけにRoot実行環境を付与する。"}
 ];
 
-// 外部シミュレーター共通nodeIdエイリアス辞書
 var HASH_MAP={
-  nyuzen:"I9",yatsuo:"I1",takaoka:"I2",fuchu:"I3",namerikawa:"I4",
+  nyuzen:"I9",i9:"I9",yatsuo:"I1",takaoka:"I2",fuchu:"I3",namerikawa:"I4",
   kurobe:"I5",nanto:"C2",uozu:"I8",grimes:"ROOT",texas:"ROOT",orbit:"ORB"
 };
 
 var cw=document.getElementById("cw"),cv=document.getElementById("cv"),ctx=cv.getContext("2d"),ins=document.getElementById("ins"),fp=document.getElementById("flt"),sb=document.getElementById("sc-bar");
 var mp={},pk=[],orbPk=[],rY=0.45,rX=0.24,zm=1.15,tRY=null,tRX=null,tZM=null,au=true,dg=false,lx=0,ly=0,pd=0,mv=false,fl="ALL",sl="I1",scaleMode="1GW",tickCnt=0;
-var MASTER_MAP={},SNAP_DATA={jp:{},us:{}},cbLevel=0;
-
+var MASTER_MAP={},SNAP_DATA={jp:{},us:{}},cbLevel=0,spcTestMode="SPC";
 for(var i=0;i<ns.length;i++)mp[ns[i].id]=ns[i];
-// 双方向パーティクル生成（dir:1 = 需要CAPEX降下[琥珀], dir:-1 = 物理供給上昇[シアン/緑]）
 for(var j=0;j<ns.length;j++){
   if(ns[j].p){
-    pk.push({a:mp[ns[j].p],b:ns[j],t:Math.random(),v:0.0055,dir:1});
-    pk.push({a:ns[j],b:mp[ns[j].p],t:Math.random(),v:0.0065,dir:-1});
+    pk.push({a:mp[ns[j].p],b:ns[j],t:Math.random(),v:0.006,dir:1});
+    pk.push({a:ns[j],b:mp[ns[j].p],t:Math.random(),v:0.005,dir:-1});
   }
-  if(ns[j].orbBeam){
-    orbPk.push({a:ns[j],b:mp["ORB"],t:Math.random(),v:0.008});
-    orbPk.push({a:ns[j],b:mp["ORB"],t:Math.min(1,Math.random()+0.5),v:0.008});
-  }
+  if(ns[j].orbBeam)orbPk.push({a:ns[j],b:mp.ORB,t:Math.random(),v:0.008});
 }
-orbPk.push({a:mp["C3"],b:mp["ORB"],t:0.25,v:0.0085});
 
 function rsz(){cv.width=cw.clientWidth;cv.height=cw.clientHeight;}
 rsz();window.addEventListener("resize",rsz);
 
-// 最短角度ロックオンカメラ移動（手前最前面 z1 = -R へ正確に回り込む Math.atan2(-x, -z)）
-function focusNode(n,zoomTo){
-  if(!n)return;
-  sl=n.id;
-  if(n.orbOnly&&scaleMode!=="1TW"){scaleMode="1TW";rScaleBtn();}
+function focusNode(id){
+  var n=mp[id];if(!n)return;
   au=false;
-  if(n.x!==0||n.z!==0){
-    tRY=Math.atan2(-n.x,-n.z);
-  }
-  tRX=n.y>160?0.12:(n.y<-50?0.28:0.22);
-  tZM=zoomTo||1.42;
-  rBtn();
-  show(n);
+  tRY=Math.atan2(-n.x,-n.z);
+  if(id==="I9"){tRX=0.17;tZM=1.32;}
+  else if(id==="ORB"){tRX=0.06;tZM=0.92;scaleMode="1TW";}
+  else{tRX=0.22;tZM=1.28;}
+  show(n);rScale();rBtn();
 }
 
-// 株価ステータス計算（サーキットブレーカー連動）
-function evalCode(code){
-  var m=MASTER_MAP[code],q=(SNAP_DATA.jp&&SNAP_DATA.jp[code])||null;
-  if(!q||typeof q.price!=="number")return null;
-  if(!m||!m.targets)return{code:code,name:q.name||code,price:q.price,chg:q.changePct||0,lv:0,col:"#38bdf8",txt:"監視外・参考株価"};
-  var tg=cbLevel===2?m.targets.core:m.targets.probe;
-  var tgLbl=cbLevel===2?"②本命":"①打診";
-  var dist=mul((tg-q.price)/q.price,100);
-  if(q.price<=m.targets.climax)return{code:code,name:m.name,price:q.price,chg:q.changePct||0,lv:4,col:"#ef4444",txt:"🚨③セリクラ到達(≤¥"+m.targets.climax.toLocaleString()+")"};
-  if(q.price<=m.targets.core)return{code:code,name:m.name,price:q.price,chg:q.changePct||0,lv:3,col:"#f97316",txt:"🟠②本命到達(≤¥"+m.targets.core.toLocaleString()+")"};
-  if(cbLevel<2&&q.price<=m.targets.probe)return{code:code,name:m.name,price:q.price,chg:q.changePct||0,lv:2,col:"#eab308",txt:"🟡①打診到達(≤¥"+m.targets.probe.toLocaleString()+")"};
-  if(dist>=-6.0)return{code:code,name:m.name,price:q.price,chg:q.changePct||0,lv:1,col:"#fde047",txt:"⚡"+tgLbl+"¥"+tg.toLocaleString()+"まであと"+Math.abs(dist).toFixed(1)+"%"};
-  return{code:code,name:m.name,price:q.price,chg:q.changePct||0,lv:0,col:"#38bdf8",txt:tgLbl+"¥"+tg.toLocaleString()+"まであと"+Math.abs(dist).toFixed(1)+"%"};
+function getStock(code){
+  var m=MASTER_MAP[code]||{};
+  var q=(SNAP_DATA.jp&&SNAP_DATA.jp[code])||(SNAP_DATA.us&&SNAP_DATA.us[code])||null;
+  return{m:m,q:q};
 }
 
-function nodeHalo(nd){
-  if(!nd.codes||!nd.codes.length)return null;
-  var best=null;
-  for(var i=0;i<nd.codes.length;i++){
-    var ev=evalCode(nd.codes[i]);
-    if(ev&&(!best||ev.lv>best.lv))best=ev;
+function nodePriority(n){
+  if(!n.codes||!n.codes.length)return{lv:0,col:n.h};
+  var best=0,col=n.h;
+  for(var i=0;i<n.codes.length;i++){
+    var st=getStock(n.codes[i]);
+    if(!st.q||!st.m.targets)continue;
+    var p=st.q.price,tg=st.m.targets;
+    var lv=p<=tg.climax?4:p<=tg.core?3:p<=tg.probe?2:((p-tg.probe)/p<=0.06?1:0);
+    if(cbLevel>0&&lv===2)lv=1;
+    if(lv>best){best=lv;col=lv===4?"#ef4444":lv===3?"#f97316":lv===2?"#eab308":"#38bdf8";}
   }
-  return best;
+  return{lv:best,col:col};
 }
 
 function show(n){
   sl=n.id;ins.style.borderTopColor=n.h;
-  var qHtml="";
+  var html='<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;"><div><div style="color:'+n.h+';font-weight:700;font-size:11px;">'+n.l+'</div><div style="color:#fff;font-weight:800;font-size:16px;margin-top:2px;">'+n.n+'</div></div><span style="background:#1e293b;border:1px solid '+n.h+';color:#f8fafc;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;">'+n.rel+'</span></div>';
+  html+='<div class="grid"><div class="box"><div class="lbl">物理拠点・エリア</div><div class="val" style="color:#34d399;">'+n.c+'</div></div><div class="box"><div class="lbl">握っている物理の関所</div><div class="val" style="color:#fbbf24;">'+n.role+'</div></div></div>';
+
+  if(n.id==="I9"){
+    var bad=spcTestMode==="SPC";
+    html+='<div class="kernel-box"><div class="k-hdr"><span class="k-badge">ROOT KERNEL // 非上場・市場買収不可</span><span style="font-size:11px;font-weight:700;color:'+(bad?"#f87171":"#4ade80")+';">'+(bad?"REJECT: 第3外輪で単体SPCを遮断中":"PASS: 地域共生プロトコル認証済")+'</span></div>';
+    html+='<div class="k-rings">';
+    html+='<div class="k-ring-item" style="border-left-color:#38bdf8;"><b>① 内輪：水利合意FW</b><br>入善土地改良区（約3,680名）の合意形成</div>';
+    html+='<div class="k-ring-item" style="border-left-color:#34d399;"><b>② 中輪：7℃カスケード</b><br>深層水・伏流水→消雪・養殖・園芸還元</div>';
+    html+='<div class="k-ring-item" style="border-left-color:#f59e0b;"><b>③ 外輪：原状回復信託</b><br>着工前デポジット・親会社連帯保証</div></div>';
+    html+='<div class="k-test"><button class="kt-btn '+(bad?"on-bad":"")+'" id="kt-spc">単体SPCで接続試行（30日撤退型）</button><button class="kt-btn '+(!bad?"on-ok":"")+'" id="kt-ally">長期実業・地域協定で接続</button></div></div>';
+  }
+
   if(n.codes&&n.codes.length){
-    var chips=[];
+    html+='<div class="q-strip">';
     for(var i=0;i<n.codes.length;i++){
-      var c=n.codes[i],ev=evalCode(c),mm=MASTER_MAP[c];
-      if(ev){
-        var sgn=ev.chg>=0?"+":"";
-        chips.push('<div class="q-chip" style="border-color:'+(ev.lv>=2?ev.col:"#334155")+';"><div><div style="font-size:11.5px;font-weight:800;color:#fff;">'+ev.name+' <span style="color:#94a3b8;font-size:10px;">#'+c+'</span></div><div style="font-size:10px;color:'+ev.col+';margin-top:2px;font-weight:700;">'+ev.txt+'</div></div><div style="text-align:right;"><div style="font-size:13.5px;font-weight:800;">¥'+ev.price.toLocaleString()+'</div><div class="'+(ev.chg>=0?"up":"dn")+'" style="font-size:10.5px;font-weight:700;">'+sgn+ev.chg+'%</div></div></div>');
+      var cd=n.codes[i],st=getStock(cd);
+      if(st.q){
+        var chg=st.q.changePct||0,cls=chg>=0?"up":"dn",sgn=chg>=0?"+":"";
+        var dist="";
+        if(st.m.targets){
+          var ref=cbLevel>0?st.m.targets.core:st.m.targets.probe;
+          var dp=mul((ref-st.q.price)/st.q.price,100);
+          dist=(cbLevel>0?"本命":"打診")+"まで "+dp.toFixed(1)+"%";
+        }
+        html+='<div class="q-chip"><div><div style="font-size:10px;color:#94a3b8;">#'+cd+' '+(st.m.name||"関連銘柄")+'</div><div style="font-size:11px;color:#eab308;">'+(dist||"監視対象")+'</div></div><div style="text-align:right;"><div style="font-size:13px;font-weight:800;">¥'+Number(st.q.price).toLocaleString()+'</div><div class="'+cls+'" style="font-size:11px;font-weight:700;">'+sgn+chg+'%</div></div></div>';
       }else{
-        chips.push('<div class="q-chip"><div><div style="font-size:11.5px;font-weight:800;color:#cbd5e1;">'+(mm?mm.name:"関連銘柄")+' #'+c+'</div><div style="font-size:10px;color:#64748b;">拡張バッチ同期対象</div></div><div style="font-size:11px;color:#64748b;">¥--</div></div>');
+        html+='<div class="q-chip"><div><div style="font-size:10px;color:#94a3b8;">#'+cd+'</div><div style="font-size:11px;color:#cbd5e1;">現場関連枠（非収録）</div></div><div style="font-size:11px;color:#64748b;">--</div></div>';
       }
     }
-    qHtml='<div class="q-strip">'+chips.join("")+'</div>';
+    html+='</div>';
   }
-  var shieldBanner=n.shield?'<div style="background:#172554;border:1px solid #38bdf8;border-radius:6px;padding:7px 10px;margin-bottom:8px;font-size:11.5px;color:#bae6fd;">🛡️ <b>入善・黒東SPC三重防壁リング展開中：</b>土地改良区(3,680名)水利合意 × 消雪・農業カスケード還元 × 原状回復信託デポジット</div>':"";
-  ins.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;"><div><div style="color:'+n.h+';font-weight:700;font-size:11px;">'+n.l+'</div><div style="color:#fff;font-weight:800;font-size:16px;margin-top:2px;">'+n.n+'</div></div><span style="background:#1e293b;border:1px solid '+n.h+';color:#f8fafc;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;">'+n.rel+'</span></div>'+shieldBanner+qHtml+'<div class="grid"><div class="box"><div class="lbl">物理拠点・エリア</div><div class="val" style="color:#34d399;">'+n.c+'</div></div><div class="box"><div class="lbl">握っている物理の関所</div><div class="val" style="color:#fbbf24;">'+n.role+'</div></div></div><div style="background:#1e293b;padding:9px 11px;border-radius:6px;color:#e2e8f0;line-height:1.55;">'+n.d+'</div><div class="nav-row"><span style="color:#94a3b8;">スケール連動: <b style="color:#e2e8f0;">'+scaleMode+'</b></span><div style="display:flex;gap:6px;flex-wrap:wrap;"><a class="nlink" href="'+RADAR_BASE+'simulator.html" target="_blank" rel="noopener">⚡ 物理コンパイラで検証 ↗</a><a class="nlink" href="'+RADAR_BASE+'index.html" target="_blank" rel="noopener">📡 14銘柄レーダー＆防衛チェック ↗</a></div></div>';
+
+  html+='<div style="background:#1e293b;padding:9px 11px;border-radius:6px;color:#e2e8f0;line-height:1.55;">'+n.d+'</div>';
+  html+='<div class="nav-row"><span style="color:#94a3b8;">ID: '+n.id+' // 連動データ: physical-infra-radar</span><a class="nlink" href="'+RADAR_BASE+'" target="_blank" rel="noopener">迎撃レーダー本体を開く ↗</a></div>';
+  ins.innerHTML=html;
+
+  if(n.id==="I9"){
+    var b1=document.getElementById("kt-spc"),b2=document.getElementById("kt-ally");
+    if(b1)b1.onclick=function(){spcTestMode="SPC";show(n);};
+    if(b2)b2.onclick=function(){spcTestMode="ALLY";show(n);};
+  }
 }
 
-var scs=[["100MW","100MW 地域直結"],["1GW","1GW 地上要塞"],["1TW","1TW 軌道射出★"]];
-function rScaleBtn(){
+function rScale(){
   sb.innerHTML="";
-  for(var i=0;i<scs.length;i++){
-    (function(s){
+  var items=[["100MW","100MW"],["1GW","1GW"],["1TW","1TW(軌道)"]];
+  for(var i=0;i<items.length;i++){
+    (function(it){
       var b=document.createElement("button");
-      b.className=scaleMode===s[0]?"sbtn on":"sbtn";
-      b.textContent=s[1];
-      b.onclick=function(){
-        scaleMode=s[0];rScaleBtn();
-        if(scaleMode==="1TW")focusNode(mp["ORB"],1.05);
-        else if(sl==="ORB")focusNode(mp["I1"],1.15);
-        else show(mp[sl]);
-      };
+      b.className=scaleMode===it.at(0)?"sbtn on":"sbtn";
+      b.textContent=it.at(1);
+      b.onclick=function(){scaleMode=it.at(0);if(scaleMode==="1TW"){tRX=0.14;tZM=0.92;}else{tZM=1.15;}rScale();};
       sb.appendChild(b);
-    })(scs[i]);
+    })(items[i]);
   }
+  var nb=document.createElement("button");
+  nb.className=sl==="I9"?"sbtn nyz on":"sbtn nyz";
+  nb.textContent="入善I9審査";
+  nb.onclick=function(){focusNode("I9");};
+  sb.appendChild(nb);
 }
 
-var fls=[["ALL","全体"],["C1","①成膜"],["C2","②電源"],["C3","③液冷"],["C4","④光・水・入善"]];
+var fls=[["ALL","全体"],["C1","①成膜"],["C2","②電源"],["C3","③液冷"],["C4","④光・水"]];
 function rBtn(){
   fp.innerHTML="";
   for(var i=0;i<fls.length;i++){
     (function(f){
       var b=document.createElement("button");
-      b.className=fl===f[0]?"btn act":"btn";
-      b.textContent=f[1];
-      b.onclick=function(){fl=f[0];rBtn();};
+      b.className=fl===f.at(0)?"btn act":"btn";
+      b.textContent=f.at(1);
+      b.onclick=function(){fl=f.at(0);rBtn();};
       fp.appendChild(b);
     })(fls[i]);
   }
   var ab=document.createElement("button");
   ab.className=au?"btn act":"btn";
   ab.textContent=au?"回転:ON":"回転:OFF";
-  ab.onclick=function(){au=!au;tRY=null;tRX=null;tZM=null;rBtn();};
+  ab.onclick=function(){au=!au;rBtn();};
   fp.appendChild(ab);
-  var z1=document.createElement("button");z1.className="btn";z1.textContent="＋";z1.onclick=function(){tZM=null;zm=Math.min(3.5,zm+0.35);};fp.appendChild(z1);
-  var z2=document.createElement("button");z2.className="btn";z2.textContent="－";z2.onclick=function(){tZM=null;zm=Math.max(0.55,zm-0.35);};fp.appendChild(z2);
-  var zr=document.createElement("button");zr.className="btn";zr.textContent="標準";zr.onclick=function(){tZM=null;zm=1.15;fl="ALL";rBtn();};fp.appendChild(zr);
+  var z1=document.createElement("button");z1.className="btn";z1.textContent="＋拡大";
+  z1.onclick=function(){tZM=null;zm=Math.min(3.5,zm+0.35);};fp.appendChild(z1);
+  var z2=document.createElement("button");z2.className="btn";z2.textContent="－縮小";
+  z2.onclick=function(){tZM=null;zm=Math.max(0.55,zm-0.35);};fp.appendChild(z2);
+  var zr=document.createElement("button");zr.className="btn";zr.textContent="標準";
+  zr.onclick=function(){tRY=0.45;tRX=0.24;tZM=1.15;};fp.appendChild(zr);
 }
-
-// URLハッシュ（#node=nyuzen や #I1）の読み取り＆自動カメラ移動
-function checkHash(){
-  var raw=(location.hash||"").replace(/^#/,"").replace(/^node=/,"").trim();
-  if(!raw)return;
-  var targetId=mp[raw]?raw:(HASH_MAP[raw.toLowerCase()]||null);
-  if(targetId&&mp[targetId])focusNode(mp[targetId],1.48);
-}
-window.addEventListener("hashchange",checkHash);
-
-rScaleBtn();rBtn();show(mp[sl]);checkHash();
-
-// physical-infra-radar から最新株価と指値マスターを並列取得
-Promise.all([
-  fetch(RADAR_BASE+"data/master.json?t="+Date.now()).then(function(r){return r.json();}),
-  fetch(RADAR_BASE+"data/snapshot.json?t="+Date.now()).then(function(r){return r.json();})
-]).then(function(res){
-  var master=res[0],snap=res[1];
-  SNAP_DATA=snap||{jp:{},us:{}};
-  if(master&&master.jpTargets){
-    for(var i=0;i<master.jpTargets.length;i++)MASTER_MAP[master.jpTargets[i].code]=master.jpTargets[i];
-  }
-  if(master&&master.mapExtras){
-    for(var k=0;k<master.mapExtras.length;k++)if(!MASTER_MAP[master.mapExtras[k].code])MASTER_MAP[master.mapExtras[k].code]=master.mapExtras[k];
-  }
-  var fg=(snap.us&&snap.us.FERG)||{},nm=(snap.us&&snap.us.NEM)||{};
-  var fc=Number(fg.changePct||0),nc=Number(nm.changePct||0);
-  cbLevel=(fc<=-1.0&&nc<=-1.0)?2:((fc<0&&nc<0)?1:0);
-  var cbTxt=cbLevel===2?'<div style="color:#f87171;font-weight:800;">🚨 CB発動(②本命基準)</div>':(nc>=1.5?'<div style="color:#fbbf24;font-weight:800;">🛡️ 金ヘッジ優勢(①打診基準)</div>':'<div style="color:#4ade80;font-weight:800;">🟢 通常巡航(①打診基準)</div>');
-  document.getElementById("env-hud").innerHTML=cbTxt+'<div style="color:#cbd5e1;">FERG <span class="'+(fc>=0?"up":"dn")+'">'+(fc>=0?"+":"")+fc+'%</span> / NEM <span class="'+(nc>=0?"up":"dn")+'">'+(nc>=0?"+":"")+nc+'%</span></div><div style="color:#64748b;font-size:9px;">'+(snap.updatedAt||"")+'</div>';
-  show(mp[sl]);
-}).catch(function(){
-  document.getElementById("env-hud").innerHTML='<div style="color:#94a3b8;">オフライン表示モード</div>';
-});
 
 function prj(x,y,z){
   var cy=Math.cos(rY),sy=Math.sin(rY),cx=Math.cos(rX),sx=Math.sin(rX);
   var x1=mul(x,cy)-mul(z,sy),z1=mul(x,sy)+mul(z,cy);
   var y2=mul(y,cx)-mul(z1,sx),z2=mul(y,sx)+mul(z1,cx);
-  var bs=cv.width<520?0.84:0.95,fv=mul(mul(540,zm),bs),sc=fv/(fv+z2+450);
-  return{x:mul(cv.width,0.5)+mul(x1,sc),y:mul(cv.height,0.54)-mul(y2,sc),z:z2,s:sc};
+  var bs=cv.width<520?0.85:0.95,fv=mul(mul(540,zm),bs),sc=fv/(fv+z2+440);
+  return{x:mul(cv.width,0.5)+mul(x1,sc),y:mul(cv.height,0.53)-mul(y2,sc),z:z2,s:sc};
 }
 
 function hit(cx,cy){
   var rc=cv.getBoundingClientRect(),mx=cx-rc.left,my=cy-rc.top;
-  var st=ns.slice().filter(function(n){return !n.orbOnly||scaleMode==="1TW";}).sort(function(a,b){return a.pz-b.pz;});
+  var st=ns.slice().sort(function(a,b){return a.pz-b.pz;});
   for(var i=0;i<st.length;i++){
     var n=st[i];
-    if(Math.hypot(mx-n.px,my-n.py)<mul(n.r,n.ps)+20){focusNode(n,Math.max(zm,1.25));break;}
+    if(n.orbOnly&&scaleMode!=="1TW")continue;
+    if(Math.hypot(mx-n.px,my-n.py)<mul(n.r,n.ps)+20){show(n);rScale();break;}
   }
 }
 
-function cancelTween(){tRY=null;tRX=null;tZM=null;}
-cv.addEventListener("mousedown",function(e){dg=true;mv=false;au=false;cancelTween();rBtn();lx=e.clientX;ly=e.clientY;});
+cv.addEventListener("mousedown",function(e){dg=true;mv=false;au=false;tRY=tRX=tZM=null;rBtn();lx=e.clientX;ly=e.clientY;});
 window.addEventListener("mouseup",function(e){if(dg&&!mv)hit(e.clientX,e.clientY);dg=false;});
 window.addEventListener("mousemove",function(e){if(!dg)return;if(Math.abs(e.clientX-lx)+Math.abs(e.clientY-ly)>3)mv=true;rY+=mul(e.clientX-lx,0.008);rX=Math.max(-0.85,Math.min(0.85,rX+mul(e.clientY-ly,0.008)));lx=e.clientX;ly=e.clientY;});
-cv.addEventListener("wheel",function(e){e.preventDefault();cancelTween();zm=Math.max(0.55,Math.min(3.5,zm-mul(e.deltaY,0.0015)));},{passive:false});
-cv.addEventListener("touchstart",function(e){au=false;cancelTween();rBtn();if(e.touches.length===1){dg=true;mv=false;lx=e.touches[0].clientX;ly=e.touches[0].clientY;}else if(e.touches.length>=2){dg=false;pd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}},{passive:false});
-cv.addEventListener("touchmove",function(e){e.preventDefault();if(e.touches.length===1&&dg){var tx=e.touches[0].clientX,ty=e.touches[0].clientY;if(Math.abs(tx-lx)+Math.abs(ty-ly)>4)mv=true;rY+=mul(tx-lx,0.01);rX=Math.max(-0.85,Math.min(0.85,rX+mul(ty-ly,0.01)));lx=tx;ly=ty;}else if(e.touches.length>=2){var nd=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pd>0)zm=Math.max(0.55,Math.min(3.5,mul(zm,nd/pd)));pd=nd;}},{passive:false});
-cv.addEventListener("touchend",function(e){if(dg&&!mv&&e.changedTouches.length>0)hit(e.changedTouches[0].clientX,e.changedTouches[0].clientY);if(e.touches.length<2)pd=0;if(e.touches.length===0)dg=false;});
+cv.addEventListener("wheel",function(e){e.preventDefault();tZM=null;zm=Math.max(0.55,Math.min(3.5,zm-mul(e.deltaY,0.0015)));},{passive:false});
+cv.addEventListener("touchstart",function(e){au=false;tRY=tRX=tZM=null;rBtn();if(e.touches.length===1){dg=true;mv=false;lx=e.touches.item(0).clientX;ly=e.touches.item(0).clientY;}else if(e.touches.length>=2){dg=false;pd=Math.hypot(e.touches.item(0).clientX-e.touches.item(1).clientX,e.touches.item(0).clientY-e.touches.item(1).clientY);}},{passive:false});
+cv.addEventListener("touchmove",function(e){e.preventDefault();if(e.touches.length===1&&dg){var tx=e.touches.item(0).clientX,ty=e.touches.item(0).clientY;if(Math.abs(tx-lx)+Math.abs(ty-ly)>4)mv=true;rY+=mul(tx-lx,0.01);rX=Math.max(-0.85,Math.min(0.85,rX+mul(ty-ly,0.01)));lx=tx;ly=ty;}else if(e.touches.length>=2){var nd=Math.hypot(e.touches.item(0).clientX-e.touches.item(1).clientX,e.touches.item(0).clientY-e.touches.item(1).clientY);if(pd>0)zm=Math.max(0.55,Math.min(3.5,mul(zm,nd/pd)));pd=nd;}},{passive:false});
+cv.addEventListener("touchend",function(e){if(dg&&!mv&&e.changedTouches.length>0)hit(e.changedTouches.item(0).clientX,e.changedTouches.item(0).clientY);if(e.touches.length<2)pd=0;if(e.touches.length===0)dg=false;});
 
-function rng(yv,rd,cl,alp){
+function rng(yv,rd,cl,al){
   ctx.beginPath();
   for(var a=0;a<=64;a++){
     var th=mul(a/64,PI2),p=prj(mul(Math.cos(th),rd),yv,mul(Math.sin(th),rd));
     a===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);
   }
-  ctx.strokeStyle=cl;ctx.globalAlpha=alp||0.2;ctx.lineWidth=1.2;ctx.stroke();ctx.globalAlpha=1;
+  ctx.strokeStyle=cl;ctx.globalAlpha=al||0.2;ctx.lineWidth=1.2;ctx.stroke();ctx.globalAlpha=1;
 }
 
-// 入善ノード専用の立体3D防衛リング描画
-function drawLocalRing(cx,cy,cz,rd,cl,alp){
-  ctx.beginPath();
-  for(var a=0;a<=40;a++){
-    var th=mul(a/40,PI2),p=prj(cx+mul(Math.cos(th),rd),cy,cz+mul(Math.sin(th),rd));
-    a===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);
+function drawArcSegs(cx,cy,cz,rd,segs,phase,col,lw){
+  var step=PI2/segs,span=mul(step,0.58);
+  ctx.strokeStyle=col;ctx.lineWidth=lw;
+  for(var s=0;s<segs;s++){
+    var a0=phase+mul(s,step);
+    ctx.beginPath();
+    for(var k=0;k<=4;k++){
+      var th=a0+mul(span,k/4);
+      var p=prj(cx+mul(Math.cos(th),rd),cy,cz+mul(Math.sin(th),rd));
+      k===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);
+    }
+    ctx.globalAlpha=0.86;ctx.stroke();
   }
-  ctx.strokeStyle=cl;ctx.globalAlpha=alp;ctx.lineWidth=1.5;ctx.stroke();ctx.globalAlpha=1;
+  ctx.globalAlpha=1;
 }
 
+function drawNyuzenKernel(n){
+  var t=tickCnt;
+  drawArcSegs(n.x,n.y,n.z,27,10,mul(t,0.018),"#38bdf8",2.1);
+  drawArcSegs(n.x,n.y,n.z,41,12,mul(-t,0.013),"#34d399",2.1);
+  drawArcSegs(n.x,n.y,n.z,56,14,mul(t,0.008),"#f59e0b",2.4);
+
+  var labels=[
+    {dx:44,dy:12,dz:18,txt:"①水利合意FW",col:"#38bdf8"},
+    {dx:-48,dy:2,dz:16,txt:"②7℃カスケード",col:"#34d399"},
+{dx:0,dy:-26,dz:56,txt:"③原状回復信託",col:"#f59e0b"}
+];
+ctx.font="bold 10px sans-serif";ctx.textAlign="center";
+for(var i=0;i<labels.length;i++){
+var lb=labels[i],lp=prj(n.x+lb.dx,n.y+lb.dy,n.z+lb.dz);
+ctx.lineWidth=3;ctx.strokeStyle="rgba(6,11,25,0.92)";ctx.strokeText(lb.txt,lp.x,lp.y);
+ctx.fillStyle=lb.col;ctx.fillText(lb.txt,lp.x,lp.y);
+}
+var ph=(t%90)/90;
+var rad=spcTestMode==="SPC"?(ph<0.55?96-mul(ph/0.55,39):57+mul((ph-0.55)/0.45,32)):96-mul(ph,82);
+var ang=0.95;
+var sp=prj(n.x+mul(Math.cos(ang),rad),n.y+8,n.z+mul(Math.sin(ang),rad));
+ctx.beginPath();ctx.arc(sp.x,sp.y,4.2,0,PI2);
+ctx.fillStyle=spcTestMode==="SPC"?"#ef4444":"#4ade80";ctx.fill();
+}
 function tk(){
-  tickCnt++;
-  if(au)rY+=0.0038;
-  // 最短回転角イージング補間
-  if(tRY!==null){
-    var dY=((tRY-rY+mul(PI,3))%PI2)-PI;
-    rY+=mul(dY,0.09);
-    if(Math.abs(dY)<0.004)tRY=null;
-  }
-  if(tRX!==null){rX+=mul(tRX-rX,0.09);if(Math.abs(tRX-rX)<0.004)tRX=null;}
-  if(tZM!==null){zm+=mul(tZM-zm,0.09);if(Math.abs(tZM-zm)<0.005)tZM=null;}
-
-  ctx.clearRect(0,0,cv.width,cv.height);
-  if(scaleMode==="1TW")rng(238,95,"#a855f7",0.38);
-  rng(145,65,cbLevel===2?"#ef4444":"#f59e0b",0.24);
-  rng(30,195,"#38bdf8",0.2);
-  rng(-112,280,"#34d399",0.22);
-
-  // 入善SPC三重防衛シールド（常時うっすら、I9選択時は鮮明展開）
-  var ny=mp["I9"],shAlp=sl==="I9"?0.72:0.22,pls=mul(Math.sin(mul(tickCnt,0.06)),4);
-  drawLocalRing(ny.x,ny.y,ny.z,26+pls,"#38bdf8",shAlp);
-  drawLocalRing(ny.x,ny.y,ny.z,40+pls,"#34d399",mul(shAlp,0.8));
-  if(sl==="I9")drawLocalRing(ny.x,ny.y,ny.z,54+pls,"#fbbf24",0.55);
-
-  for(var i=0;i<ns.length;i++){
-    var n0=ns[i];
-    if(n0.orbOnly&&scaleMode!=="1TW"){n0.vs=false;continue;}
-    var p=prj(n0.x,n0.y,n0.z);
-    n0.px=p.x;n0.py=p.y;n0.pz=p.z;n0.ps=p.s;
-    n0.vs=(fl==="ALL"||n0.id==="ROOT"||n0.id==="ORB"||n0.id===fl||n0.p===fl);
-  }
-
-  // 通常接続ライン
-  for(var j=0;j<ns.length;j++){
-    var n=ns[j];if(!n.p||(n.orbOnly&&scaleMode!=="1TW"))continue;
-    var a=mp[n.p];
-    ctx.beginPath();ctx.moveTo(a.px,a.py);ctx.lineTo(n.px,n.py);
-    ctx.strokeStyle=n.h;ctx.globalAlpha=n.vs?(scaleMode==="100MW"&&n.p!=="C2"&&n.p!=="C4"?0.18:0.36):0.05;
-    ctx.lineWidth=scaleMode==="1GW"?1.8:1.3;ctx.stroke();
-  }
-
-  // 1TW 軌道直結照射レーザー（富山マザー拠点 → 宇宙軌道層）
-  if(scaleMode==="1TW"){
-    var orb=mp["ORB"];
-    for(var b=0;b<orbPk.length;b++){
-      var ob=orbPk[b];
-      ctx.beginPath();ctx.moveTo(ob.a.px,ob.a.py);ctx.lineTo(orb.px,orb.py);
-      ctx.strokeStyle="#a855f7";ctx.globalAlpha=0.28;ctx.lineWidth=1.6;ctx.stroke();
-      ob.t+=ob.v;if(ob.t>1)ob.t=0;
-      var op=prj(ob.a.x+mul(orb.x-ob.a.x,ob.t),ob.a.y+mul(orb.y-ob.a.y,ob.t),ob.a.z+mul(orb.z-ob.a.z,ob.t));
-      ctx.beginPath();ctx.arc(op.x,op.y,mul(3.6,op.s),0,PI2);
-      ctx.fillStyle="#e9d5ff";ctx.globalAlpha=0.95;ctx.fill();
-    }
-  }
-
-  // 対向流パーティクル描画（琥珀＝需要降下、水色/緑＝物理供給上昇）
-  var spdMul=scaleMode==="100MW"?0.75:(scaleMode==="1TW"?1.35:1.0);
-  for(var k=0;k<pk.length;k++){
-    var q=pk[k];q.t+=mul(q.v,spdMul);if(q.t>1)q.t=0;
-    if(!q.a.vs||!q.b.vs)continue;
-    var pt=prj(q.a.x+mul(q.b.x-q.a.x,q.t),q.a.y+mul(q.b.y-q.a.y,q.t),q.a.z+mul(q.b.z-q.a.z,q.t));
-    ctx.beginPath();ctx.arc(pt.x,pt.y,mul(q.dir===1?2.7:3.3,pt.s),0,PI2);
-    ctx.fillStyle=q.dir===1?"#fbbf24":(q.a.h||"#38bdf8");
-    ctx.globalAlpha=0.92;ctx.fill();
-  }
-
-  // 球体＋株価ロックオン二重ハロー描画
-  var st=ns.slice().filter(function(x){return !x.orbOnly||scaleMode==="1TW";}).sort(function(a,b){return b.pz-a.pz;});
-  for(var m=0;m<st.length;m++){
-    var nd=st[m],rd=Math.max(5,mul(nd.r,nd.ps)),df=nd.pz>95?0.45:1;
-    ctx.globalAlpha=nd.vs?df:0.12;
-
-    // 外周ロックオン光輪（lv>=1: 指値接近または到達で脈動発光）
-    var hl=nodeHalo(nd);
-    if(hl&&hl.lv>=1&&nd.vs){
-      var pr=rd+4+mul(Math.sin(mul(tickCnt,0.1)+m),2.5);
-      ctx.beginPath();ctx.arc(nd.px,nd.py,pr,0,PI2);
-      ctx.strokeStyle=hl.col;ctx.lineWidth=hl.lv>=2?2.6:1.6;ctx.stroke();
-    }
-
-    var g=ctx.createRadialGradient(nd.px-mul(rd,0.3),nd.py-mul(rd,0.3),mul(rd,0.1),nd.px,nd.py,mul(rd,1.4));
-    g.addColorStop(0,"#fff");g.addColorStop(0.35,nd.h);g.addColorStop(1,"#060b19");
-    ctx.beginPath();ctx.arc(nd.px,nd.py,rd,0,PI2);ctx.fillStyle=g;ctx.fill();
-    if(nd.id===sl){ctx.strokeStyle="#fff";ctx.lineWidth=2.6;ctx.stroke();}
-
-    var fs=Math.max(11,Math.min(28,Math.round(mul(13,nd.ps)+1)));
-    ctx.font="bold "+fs+"px sans-serif";ctx.textAlign="center";
-    ctx.lineWidth=3.5;ctx.strokeStyle="rgba(6,11,25,0.9)";
-    ctx.strokeText(nd.n,nd.px,nd.py-rd-6);
-    ctx.fillStyle=nd.id===sl?"#fde047":"#fff";
-    ctx.fillText(nd.n,nd.px,nd.py-rd-6);
-  }
-  ctx.globalAlpha=1;requestAnimationFrame(tk);
+tickCnt++;
+if(tRY!==null){
+var dy=(tRY-rY)%PI2;
+if(dy>PI)dy-=PI2;
+if(dy<-PI)dy+=PI2;
+rY+=mul(dy,0.12);
+if(Math.abs(dy)<0.004)tRY=null;
 }
+if(tRX!==null){rX+=mul(tRX-rX,0.12);if(Math.abs(tRX-rX)<0.004)tRX=null;}
+if(tZM!==null){zm+=mul(tZM-zm,0.12);if(Math.abs(tZM-zm)<0.004)tZM=null;}
+if(au)rY+=0.004;
+ctx.clearRect(0,0,cv.width,cv.height);
+if(scaleMode==="1TW")rng(238,108,"#e879f9",0.34);
+rng(145,65,cbLevel>0?"#ef4444":"#f59e0b",cbLevel>0?0.35:0.2);
+rng(30,195,"#38bdf8",0.2);
+rng(-112,280,"#34d399",0.2);
+for(var i=0;i<ns.length;i++){
+var p=prj(ns[i].x,ns[i].y,ns[i].z);
+ns[i].px=p.x;ns[i].py=p.y;ns[i].pz=p.z;ns[i].ps=p.s;
+ns[i].vs=(!ns[i].orbOnly||scaleMode==="1TW")&&(fl==="ALL"||ns[i].id==="ROOT"||ns[i].id==="ORB"||ns[i].id===fl||ns[i].p===fl);
+}
+for(var j=0;j<ns.length;j++){
+var n=ns[j];if(!n.p)continue;
+var a=mp[n.p];
+ctx.beginPath();ctx.moveTo(a.px,a.py);ctx.lineTo(n.px,n.py);
+ctx.strokeStyle=n.h;ctx.globalAlpha=n.vs?0.35:0.06;ctx.lineWidth=1.4;ctx.stroke();
+}
+for(var k=0;k<pk.length;k++){
+var q=pk[k];q.t+=q.v;if(q.t>1)q.t=0;
+if(!q.b.vs)continue;
+var pt=prj(q.a.x+mul(q.b.x-q.a.x,q.t),q.a.y+mul(q.b.y-q.a.y,q.t),q.a.z+mul(q.b.z-q.a.z,q.t));
+ctx.beginPath();ctx.arc(pt.x,pt.y,mul(q.dir>0?2.7:2.3,pt.s),0,PI2);
+ctx.fillStyle=q.dir>0?"#fbbf24":"#38bdf8";ctx.globalAlpha=0.9;ctx.fill();
+}
+if(scaleMode==="1TW"){
+for(var o=0;o<orbPk.length;o++){
+var ob=orbPk[o];ob.t+=ob.v;if(ob.t>1)ob.t=0;
+ctx.beginPath();ctx.moveTo(ob.a.px,ob.a.py);ctx.lineTo(ob.b.px,ob.b.py);
+ctx.strokeStyle="#e879f9";ctx.globalAlpha=0.22;ctx.lineWidth=1.1;ctx.stroke();
+var op=prj(ob.a.x+mul(ob.b.x-ob.a.x,ob.t),ob.a.y+mul(ob.b.y-ob.a.y,ob.t),ob.a.z+mul(ob.b.z-ob.a.z,ob.t));
+ctx.beginPath();ctx.arc(op.x,op.y,mul(2.8,op.s),0,PI2);
+ctx.fillStyle="#f0abfc";ctx.globalAlpha=0.95;ctx.fill();
+}
+}
+if(sl==="I9")drawNyuzenKernel(mp.I9);
+var st=ns.slice().sort(function(a,b){return b.pz-a.pz;});
+for(var m=0;m<st.length;m++){
+var nd=st[m];if(nd.orbOnly&&scaleMode!=="1TW")continue;
+var rd=Math.max(5,mul(nd.r,nd.ps)),df=nd.pz>80?0.45:1;
+ctx.globalAlpha=nd.vs?df:0.12;
+var pr=nodePriority(nd);
+if(pr.lv>0&&nd.vs){
+var pul=1.42+mul(Math.sin(mul(tickCnt,0.08+mul(pr.lv,0.02))),0.14);
+ctx.beginPath();ctx.arc(nd.px,nd.py,mul(rd,pul),0,PI2);
+ctx.strokeStyle=pr.col;ctx.lineWidth=pr.lv>=2?2.4:1.4;ctx.stroke();
+}
+var g=ctx.createRadialGradient(nd.px-mul(rd,0.3),nd.py-mul(rd,0.3),mul(rd,0.1),nd.px,nd.py,mul(rd,1.4));
+g.addColorStop(0,"#fff");g.addColorStop(0.35,nd.h);g.addColorStop(1,"#060b19");
+ctx.beginPath();ctx.arc(nd.px,nd.py,rd,0,PI2);ctx.fillStyle=g;ctx.fill();
+if(nd.id===sl){ctx.strokeStyle="#fff";ctx.lineWidth=2.5;ctx.stroke();}
+var fs=Math.max(11,Math.min(24,Math.round(mul(12.5,nd.ps)+1)));
+ctx.font="bold "+fs+"px sans-serif";ctx.textAlign="center";
+ctx.lineWidth=3.5;ctx.strokeStyle="rgba(6,11,25,0.9)";ctx.strokeText(nd.n,nd.px,nd.py-rd-6);
+ctx.fillStyle="#fff";ctx.fillText(nd.n,nd.px,nd.py-rd-6);
+}
+ctx.globalAlpha=1;
+requestAnimationFrame(tk);
+}
+function loadLive(){
+var ts="?t="+Date.now();
+Promise.all([
+fetch(RADAR_BASE+"data/master.json"+ts).then(function(r){return r.json();}),
+fetch(RADAR_BASE+"data/snapshot.json"+ts).then(function(r){return r.json();})
+]).then(function(res){
+var ms=res.at(0),sn=res.at(1);
+if(ms&&ms.jpTargets){
+for(var i=0;i<ms.jpTargets.length;i++)MASTER_MAP[ms.jpTargets[i].code]=ms.jpTargets[i];
+}
+SNAP_DATA=sn||{jp:{},us:{}};
+var fg=(SNAP_DATA.us&&SNAP_DATA.us.FERG)?SNAP_DATA.us.FERG.changePct:0;
+var nm=(SNAP_DATA.us&&SNAP_DATA.us.NEM)?SNAP_DATA.us.NEM.changePct:0;
+cbLevel=(fg<=-1.0&&nm<=-1.0)?1:0;
+var eh=document.getElementById("env-hud");
+if(eh){
+eh.innerHTML='FERG '+fg+'% / NEM '+nm+'%<div style="color:'+(cbLevel?"#f87171":"#38bdf8")+';font-weight:700;">'+(cbLevel?"CIRCUIT BREAKER ACTIVE":"通常巡航（打診基準）")+'</div>';
+}
+show(mp[sl]);
+}).catch(function(){
+var eh=document.getElementById("env-hud");
+if(eh)eh.textContent="オフライン表示中";
+});
+}
+
+function parseInitialNode(){
+var raw=(location.hash||"").replace(/^#/,"");
+var m=raw.match(/(?:node=)?([a-zA-Z0-9_]+)/);
+if(!m)m=(location.search||"").match(/node=([a-zA-Z0-9_]+)/);
+if(!m)return null;
+var token=m.at(1);
+if(!token)return null;
+var key=token.toLowerCase();
+return HASH_MAP[key]||(mp[token.toUpperCase()]?token.toUpperCase():null);
+}
+
+rScale();rBtn();
+var initId=parseInitialNode();
+if(initId){focusNode(initId);}else{show(mp[sl]);}
+loadLive();
 tk();
 })();
 </script>
